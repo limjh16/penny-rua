@@ -52,14 +52,10 @@ def split_bowl_timing(samples):
     split = int(np.argmin(abs(samples[:,0]-
         (samples[0,0]+ARC_LIFT_START*(samples[-1,0]-samples[0,0])))))
     exit_samples = samples[split:]
-    t = np.linspace(0,1,201)
-    u = t**3*(10-15*t+6*t*t)
-    # Reparameterize the saved exit path, with zero speed at its ends.
-    exit_samples = np.array([
-        np.interp(u,np.linspace(0,1,len(exit_samples)),exit_samples[:,j])
-        for j in range(5)]).T
-    v = np.gradient(exit_samples,.005,axis=0)
-    a = np.gradient(v,.005,axis=0)
+    # Retain the original exit samples without a second easing pass.
+    interval = 1/(len(exit_samples)-1)
+    v = np.gradient(exit_samples,interval,axis=0)
+    a = np.gradient(v,interval,axis=0)
     duration = max(.2,float(np.max(abs(v)))/SPEED,
                    np.sqrt(float(np.max(abs(a)))/5.))
     return samples[split].copy(), exit_samples, duration
