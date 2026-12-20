@@ -1,0 +1,415 @@
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 4 reached 17 0 2
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 0 reached 19 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 6 reached 20 0 2
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 13 reached 21 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 1 reached 22 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 9 reached 24 0 3
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 2 reached 25 0 2
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 8 reached 25 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 11 reached 20 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 3 reached 22 0 2
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 12 reached 24 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 10 reached 26 0 0
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 7 reached 24 0 2
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 14 reached 20 0 3
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 20 reached 14 0 0
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 17 reached 20 0 0
+done 15 reached 24 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 16 reached 19 0 2
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 19 reached 25 0 3
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 18 reached 22 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 21 reached 23 0 2
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 25 reached 24 0 0
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 30 reached 14 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 29 reached 18 0 3
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 5 out of steps 59 0 2
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 24 reached 28 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 22 reached 40 0 5
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 28 reached 18 0 0
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 23 reached 40 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 31 reached 18 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 33 reached 26 0 2
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 32 reached 24 0 0
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 35 reached 20 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 26 reached 49 0 4
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 37 reached 21 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 40 reached 18 0 0
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 34 reached 34 1 2
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 43 reached 21 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 36 reached 28 1 14
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 38 reached 30 0 3
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 27 out of steps 59 0 4
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 42 reached 26 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 44 reached 24 0 4
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 45 reached 25 0 1
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 49 reached 20 0 0
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 46 reached 29 0 5
+WARNING: Attach conflict when attaching 'so101_soft_gripper_camera', policy is 'warning'
+timestep: parent has 0.002 (default), child has 0.005, keeping parent value
+iterations: parent has 100 (default), child has 10, keeping parent value
+ls_iterations: parent has 50 (default), child has 20, keeping parent value
+
+done 50 reached 21 0 0
+done 47 reached 27 0 1
+done 41 reached 49 0 2
+done 51 reached 21 0 1
+done 39 out of steps 59 0 3
+done 57 reached 17 0 1
+done 52 reached 30 0 3
+done 58 reached 18 0 1
+done 59 reached 19 0 1
+done 56 reached 27 0 4
+done 48 out of steps 59 1 4
+done 55 reached 44 1 5
+done 54 reached 53 0 3
+done 53 out of steps 59 1 0
+slalom 20 ends Counter({'reached': 19, 'out of steps': 1}) hit a cone 0 tripped 18 CLEAN 2 median s 83.27799999998592 steps 22.0
+random 40 ends Counter({'reached': 36, 'out of steps': 4}) hit a cone 5 tripped 32 CLEAN 7 median s 97.49799999995278 steps 25.5
+0 {'end': 'reached', 'steps': 19, 'seconds': 71.83, 'hits': 0, 'trips': 1, 'distance': 0.11, 'trip_tools': ['turn']}
+1 {'end': 'reached', 'steps': 22, 'seconds': 84.05, 'hits': 0, 'trips': 1, 'distance': 0.12, 'trip_tools': ['turn']}
+2 {'end': 'reached', 'steps': 25, 'seconds': 92.08, 'hits': 0, 'trips': 2, 'distance': 0.06, 'trip_tools': ['turn', 'turn']}
+3 {'end': 'reached', 'steps': 22, 'seconds': 82.51, 'hits': 0, 'trips': 2, 'distance': 0.11, 'trip_tools': ['turn', 'turn']}
+4 {'end': 'reached', 'steps': 17, 'seconds': 64.35, 'hits': 0, 'trips': 2, 'distance': 0.09, 'trip_tools': ['turn', 'turn']}
+5 {'end': 'out of steps', 'steps': 59, 'seconds': 207.76, 'hits': 0, 'trips': 2, 'distance': 0.16, 'trip_tools': ['turn', 'turn']}
+6 {'end': 'reached', 'steps': 20, 'seconds': 73.16, 'hits': 0, 'trips': 2, 'distance': 0.08, 'trip_tools': ['turn', 'turn']}
+7 {'end': 'reached', 'steps': 24, 'seconds': 89.98, 'hits': 0, 'trips': 2, 'distance': 0.08, 'trip_tools': ['turn', 'turn']}
+8 {'end': 'reached', 'steps': 25, 'seconds': 91.92, 'hits': 0, 'trips': 1, 'distance': 0.08, 'trip_tools': ['turn']}
+9 {'end': 'reached', 'steps': 24, 'seconds': 88.46, 'hits': 0, 'trips': 3, 'distance': 0.04, 'trip_tools': ['turn', 'turn', 'turn']}
+11 {'end': 'reached', 'steps': 20, 'seconds': 75.75, 'hits': 0, 'trips': 1, 'distance': 0.09, 'trip_tools': ['turn']}
+12 {'end': 'reached', 'steps': 24, 'seconds': 86.57, 'hits': 0, 'trips': 1, 'distance': 0.05, 'trip_tools': ['turn']}
+13 {'end': 'reached', 'steps': 21, 'seconds': 77.84, 'hits': 0, 'trips': 1, 'distance': 0.07, 'trip_tools': ['turn']}
+14 {'end': 'reached', 'steps': 20, 'seconds': 73.98, 'hits': 0, 'trips': 3, 'distance': 0.11, 'trip_tools': ['turn', 'turn', 'turn']}
+15 {'end': 'reached', 'steps': 24, 'seconds': 89.34, 'hits': 0, 'trips': 1, 'distance': 0.08, 'trip_tools': ['turn']}
+16 {'end': 'reached', 'steps': 19, 'seconds': 69.29, 'hits': 0, 'trips': 2, 'distance': 0.08, 'trip_tools': ['turn', 'turn']}
+18 {'end': 'reached', 'steps': 22, 'seconds': 80.95, 'hits': 0, 'trips': 1, 'distance': 0.03, 'trip_tools': ['turn']}
+19 {'end': 'reached', 'steps': 25, 'seconds': 92.16, 'hits': 0, 'trips': 3, 'distance': 0.02, 'trip_tools': ['turn', 'turn', 'turn']}
+21 {'end': 'reached', 'steps': 23, 'seconds': 85.9, 'hits': 0, 'trips': 2, 'distance': 0.04, 'trip_tools': ['turn', 'turn']}
+22 {'end': 'reached', 'steps': 40, 'seconds': 140.65, 'hits': 0, 'trips': 5, 'distance': 0.03, 'trip_tools': ['turn', 'turn', 'turn', 'turn', 'turn']}
+23 {'end': 'reached', 'steps': 40, 'seconds': 145.37, 'hits': 0, 'trips': 1, 'distance': 0.09, 'trip_tools': ['turn']}
+24 {'end': 'reached', 'steps': 28, 'seconds': 104.39, 'hits': 0, 'trips': 1, 'distance': 0.01, 'trip_tools': ['turn']}
+26 {'end': 'reached', 'steps': 49, 'seconds': 170.43, 'hits': 0, 'trips': 4, 'distance': 0.1, 'trip_tools': ['turn', 'turn', 'turn', 'turn']}
+27 {'end': 'out of steps', 'steps': 59, 'seconds': 209.65, 'hits': 0, 'trips': 4, 'distance': 0.16, 'trip_tools': ['turn', 'turn', 'turn', 'turn']}
+29 {'end': 'reached', 'steps': 18, 'seconds': 65.46, 'hits': 0, 'trips': 3, 'distance': 0.09, 'trip_tools': ['turn', 'turn', 'turn']}
+30 {'end': 'reached', 'steps': 14, 'seconds': 52.7, 'hits': 0, 'trips': 1, 'distance': 0.11, 'trip_tools': ['turn']}
+31 {'end': 'reached', 'steps': 18, 'seconds': 69.17, 'hits': 0, 'trips': 1, 'distance': 0.09, 'trip_tools': ['turn']}
+33 {'end': 'reached', 'steps': 26, 'seconds': 97.86, 'hits': 0, 'trips': 2, 'distance': 0.09, 'trip_tools': ['turn', 'turn']}
+34 {'end': 'reached', 'steps': 34, 'seconds': 124.55, 'hits': 1, 'trips': 2, 'distance': 0.04, 'trip_tools': ['turn', 'turn']}
+35 {'end': 'reached', 'steps': 20, 'seconds': 78.01, 'hits': 0, 'trips': 1, 'distance': 0.09, 'trip_tools': ['turn']}
+36 {'end': 'reached', 'steps': 28, 'seconds': 99.6, 'hits': 1, 'trips': 14, 'distance': 0.04, 'trip_tools': ['turn', 'turn', 'turn', 'turn', 'kick', 'turn', 'turn', 'kick', 'turn', 'turn', 'turn', 'turn', 'turn', 'turn']}
+37 {'end': 'reached', 'steps': 21, 'seconds': 78.34, 'hits': 0, 'trips': 1, 'distance': 0.06, 'trip_tools': ['turn']}
+38 {'end': 'reached', 'steps': 30, 'seconds': 112.86, 'hits': 0, 'trips': 3, 'distance': 0.09, 'trip_tools': ['turn', 'turn', 'turn']}
+39 {'end': 'out of steps', 'steps': 59, 'seconds': 206.24, 'hits': 0, 'trips': 3, 'distance': 0.17, 'trip_tools': ['turn', 'turn', 'turn']}
+41 {'end': 'reached', 'steps': 49, 'seconds': 182.13, 'hits': 0, 'trips': 2, 'distance': 0.05, 'trip_tools': ['turn', 'turn']}
+42 {'end': 'reached', 'steps': 26, 'seconds': 101.44, 'hits': 0, 'trips': 1, 'distance': 0.09, 'trip_tools': ['turn']}
+43 {'end': 'reached', 'steps': 21, 'seconds': 78.67, 'hits': 0, 'trips': 1, 'distance': 0.08, 'trip_tools': ['turn']}
+44 {'end': 'reached', 'steps': 24, 'seconds': 87.18, 'hits': 0, 'trips': 4, 'distance': 0.11, 'trip_tools': ['turn', 'turn', 'turn', 'turn']}
+45 {'end': 'reached', 'steps': 25, 'seconds': 88.23, 'hits': 0, 'trips': 1, 'distance': 0.03, 'trip_tools': ['turn']}
+46 {'end': 'reached', 'steps': 29, 'seconds': 106.35, 'hits': 0, 'trips': 5, 'distance': 0.07, 'trip_tools': ['turn', 'turn', 'turn', 'turn', 'turn']}
+47 {'end': 'reached', 'steps': 27, 'seconds': 102.3, 'hits': 0, 'trips': 1, 'distance': 0.09, 'trip_tools': ['turn']}
+48 {'end': 'out of steps', 'steps': 59, 'seconds': 206.57, 'hits': 1, 'trips': 4, 'distance': 0.17, 'trip_tools': ['turn', 'turn', 'turn', 'turn']}
+51 {'end': 'reached', 'steps': 21, 'seconds': 82.01, 'hits': 0, 'trips': 1, 'distance': 0.05, 'trip_tools': ['turn']}
+52 {'end': 'reached', 'steps': 30, 'seconds': 108.4, 'hits': 0, 'trips': 3, 'distance': 0.05, 'trip_tools': ['turn', 'turn', 'turn']}
+53 {'end': 'out of steps', 'steps': 59, 'seconds': 222.54, 'hits': 1, 'trips': 0, 'distance': 1.22, 'trip_tools': []}
+54 {'end': 'reached', 'steps': 53, 'seconds': 181.77, 'hits': 0, 'trips': 3, 'distance': 0.06, 'trip_tools': ['turn', 'turn', 'turn']}
+55 {'end': 'reached', 'steps': 44, 'seconds': 155.97, 'hits': 1, 'trips': 5, 'distance': 0.07, 'trip_tools': ['turn', 'turn', 'turn', 'turn', 'turn']}
+56 {'end': 'reached', 'steps': 27, 'seconds': 100.94, 'hits': 0, 'trips': 4, 'distance': 0.07, 'trip_tools': ['turn', 'turn', 'turn', 'turn']}
+57 {'end': 'reached', 'steps': 17, 'seconds': 64.2, 'hits': 0, 'trips': 1, 'distance': 0.08, 'trip_tools': ['turn']}
+58 {'end': 'reached', 'steps': 18, 'seconds': 66.96, 'hits': 0, 'trips': 1, 'distance': 0.02, 'trip_tools': ['turn']}
+59 {'end': 'reached', 'steps': 19, 'seconds': 76.79, 'hits': 0, 'trips': 1, 'distance': 0.02, 'trip_tools': ['turn']}
+trips by tool Counter({'turn': 115, 'kick': 2}) calls by tool Counter({'turn': 913, 'kick': 638, 'nudge': 126})
+worst lag by tool {'turn': 0.549, 'kick': 0.306, 'nudge': 0.132}

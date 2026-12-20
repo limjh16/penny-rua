@@ -1,0 +1,9 @@
+# The arm stands on a penny board: the floor is 100 mm below its base.
+extends = ["so101-sim-only-no-real-arm", "so101-soft-gripper-camera-assembly"]
+name = "penny"
+[surface_guard]
+surface_height_meters = -0.10
+leeway_meters = 0.025
+# Simulator only. RUA ships 0.1, which trips as soon as the fingers push the floor hard enough to skate.
+[tracking]
+static_margin_radians = 0.2

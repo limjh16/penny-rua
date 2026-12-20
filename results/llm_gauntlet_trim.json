@@ -1,0 +1,162 @@
+[
+ {
+  "n": 0,
+  "tool": "turn",
+  "value": -0.3490658503988659,
+  "sim_t": 0.0,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 1,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 9.360000000003126,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 2,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 15.320000000005116,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 3,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 22.320000000007454,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 4,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 28.48000000000951,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 5,
+  "tool": "turn",
+  "value": 0.3839724354387525,
+  "sim_t": 34.56000000001154,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 6,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 43.56000000001455,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 7,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 49.52000000001654,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 8,
+  "tool": "turn",
+  "value": 0.4537856055185257,
+  "sim_t": 56.56000000001889,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 9,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 66.64000000002225,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 10,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 72.64000000002426,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 11,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 78.72000000002629,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 12,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 84.84000000002834,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 13,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 90.92000000003037,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 14,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 97.9200000000327,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 15,
+  "tool": "turn",
+  "value": -0.33161255787892263,
+  "sim_t": 104.00000000003473,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 16,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 112.44000000003754,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 17,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 118.40000000003954,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 18,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 124.52000000004159,
+  "ok": true,
+  "detail": null
+ },
+ {
+  "n": 19,
+  "tool": "kick",
+  "value": 0.17300000000000001,
+  "sim_t": 130.64000000004364,
+  "ok": true,
+  "detail": null
+ }
+]

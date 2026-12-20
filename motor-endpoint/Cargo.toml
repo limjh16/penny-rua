@@ -1,0 +1,9 @@
+[package]
+name = "board-pan-endpoint"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rustypot = { path = "../../.tools/cargo/git/checkouts/rustypot-8ae8193a6fc34e3b/f644673" }
+serialport = { version = "4.10.1", default-features = false }
+serde_json = "1"

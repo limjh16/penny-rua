@@ -1,0 +1,13 @@
+{
+  "shoulder_pan_radians": 2.183756603524924,
+  "shoulder_pan_degrees": 125.12003686580158,
+  "joints_radians": [
+    2.183756603524924,
+    1.423879078196416,
+    -0.8655974143139408,
+    1.131716478362752,
+    0.004924480491811295
+  ],
+  "source": "User identified current arm position as actual physical sweep limit",
+  "mode": "disabled"
+}

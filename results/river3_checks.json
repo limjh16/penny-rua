@@ -1,0 +1,209 @@
+{
+  "[(1, 0.0)]": {
+    "forward_cm": 12.84,
+    "left_cm": 1.43,
+    "yaw_deg": 4.15,
+    "seconds": 8.82,
+    "clearance_mm": {
+      "oak_d_pro_w": 59.75,
+      "river3": 87.76,
+      "adapter": 52.41
+    },
+    "wheel_lift_mm": 0.12,
+    "mass_kg": 6.4187,
+    "board": {
+      "length": 0.575,
+      "width": 0.145,
+      "wheelbase": 0.335,
+      "deck_top": 0.092,
+      "board_mass": 1.9,
+      "wheel_radius": 0.0295,
+      "wheel_width": 0.045,
+      "wheel_mass": 0.1,
+      "wheel_y": 0.055,
+      "truck_angle": 0.7853981633974483,
+      "truck_stiffness": 2.0,
+      "rolling_coefficient": 0.015,
+      "wheel_friction": 0.8,
+      "tip_friction": 0.8,
+      "arm_x": 0.085,
+      "arm_yaw": 0.0,
+      "ballast_mass": 0.0,
+      "ballast_x": -0.15,
+      "torque_limit": 2.94,
+      "wrist_mass": 0.0,
+      "cone_height": 0.12,
+      "river": {
+        "size": [
+          0.212,
+          0.255,
+          0.113
+        ],
+        "mass": 3.55,
+        "x": -0.148,
+        "plug_size": [
+          0.045,
+          0.052,
+          0.074
+        ],
+        "plug_mass": 0.1,
+        "oak_size": [
+          0.0231,
+          0.097,
+          0.0295
+        ],
+        "oak_x": 0.266,
+        "oak_mass": 0.091,
+        "tape_mass": 0.065
+      },
+      "obstacles": []
+    },
+    "push": {
+      "reach": 0.324,
+      "press": 0.016,
+      "lean": 0.4,
+      "hover": 0.052,
+      "p0": 0.84,
+      "lo": 1.5,
+      "vpan": 1.7
+    }
+  },
+  "[(-1, 0.0)]": {
+    "forward_cm": 16.17,
+    "left_cm": -1.55,
+    "yaw_deg": -4.23,
+    "seconds": 8.82,
+    "clearance_mm": {
+      "oak_d_pro_w": 59.79,
+      "river3": 82.24,
+      "adapter": 52.41
+    },
+    "wheel_lift_mm": 0.21,
+    "mass_kg": 6.4187,
+    "board": {
+      "length": 0.575,
+      "width": 0.145,
+      "wheelbase": 0.335,
+      "deck_top": 0.092,
+      "board_mass": 1.9,
+      "wheel_radius": 0.0295,
+      "wheel_width": 0.045,
+      "wheel_mass": 0.1,
+      "wheel_y": 0.055,
+      "truck_angle": 0.7853981633974483,
+      "truck_stiffness": 2.0,
+      "rolling_coefficient": 0.015,
+      "wheel_friction": 0.8,
+      "tip_friction": 0.8,
+      "arm_x": 0.085,
+      "arm_yaw": 0.0,
+      "ballast_mass": 0.0,
+      "ballast_x": -0.15,
+      "torque_limit": 2.94,
+      "wrist_mass": 0.0,
+      "cone_height": 0.12,
+      "river": {
+        "size": [
+          0.212,
+          0.255,
+          0.113
+        ],
+        "mass": 3.55,
+        "x": -0.148,
+        "plug_size": [
+          0.045,
+          0.052,
+          0.074
+        ],
+        "plug_mass": 0.1,
+        "oak_size": [
+          0.0231,
+          0.097,
+          0.0295
+        ],
+        "oak_x": 0.266,
+        "oak_mass": 0.091,
+        "tape_mass": 0.065
+      },
+      "obstacles": []
+    },
+    "push": {
+      "reach": 0.324,
+      "press": 0.016,
+      "lean": 0.4,
+      "hover": 0.052,
+      "p0": 0.84,
+      "lo": 1.5,
+      "vpan": 1.7
+    }
+  },
+  "[(1, 1.0), (-1, -1.0), (1, 0.0), (1, -0.5), (-1, 0.5)]": {
+    "forward_cm": 65.17,
+    "left_cm": 1.79,
+    "yaw_deg": -0.12,
+    "seconds": 36.3,
+    "clearance_mm": {
+      "oak_d_pro_w": 52.37,
+      "river3": 82.24,
+      "adapter": 52.41
+    },
+    "wheel_lift_mm": 0.29,
+    "mass_kg": 6.4187,
+    "board": {
+      "length": 0.575,
+      "width": 0.145,
+      "wheelbase": 0.335,
+      "deck_top": 0.092,
+      "board_mass": 1.9,
+      "wheel_radius": 0.0295,
+      "wheel_width": 0.045,
+      "wheel_mass": 0.1,
+      "wheel_y": 0.055,
+      "truck_angle": 0.7853981633974483,
+      "truck_stiffness": 2.0,
+      "rolling_coefficient": 0.015,
+      "wheel_friction": 0.8,
+      "tip_friction": 0.8,
+      "arm_x": 0.085,
+      "arm_yaw": 0.0,
+      "ballast_mass": 0.0,
+      "ballast_x": -0.15,
+      "torque_limit": 2.94,
+      "wrist_mass": 0.0,
+      "cone_height": 0.12,
+      "river": {
+        "size": [
+          0.212,
+          0.255,
+          0.113
+        ],
+        "mass": 3.55,
+        "x": -0.148,
+        "plug_size": [
+          0.045,
+          0.052,
+          0.074
+        ],
+        "plug_mass": 0.1,
+        "oak_size": [
+          0.0231,
+          0.097,
+          0.0295
+        ],
+        "oak_x": 0.266,
+        "oak_mass": 0.091,
+        "tape_mass": 0.065
+      },
+      "obstacles": []
+    },
+    "push": {
+      "reach": 0.324,
+      "press": 0.016,
+      "lean": 0.4,
+      "hover": 0.052,
+      "p0": 0.84,
+      "lo": 1.5,
+      "vpan": 1.7
+    }
+  }
+}

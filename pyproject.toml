@@ -1,0 +1,13 @@
+[project]
+name = "penny-rua"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "cyclopts>=5.3.2",
+    "hebbian-rua==0.2.7",
+    "imageio[ffmpeg]>=2.38.2",
+    "mujoco>=3.17.0",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "pydantic>=2.11",
+]

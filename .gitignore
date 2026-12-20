@@ -1,0 +1,24 @@
+# Local environments, downloaded tools and caches
+.venv*/
+.cache/
+.tools/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+**/target/
+dist/
+# Credentials and local overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Runtime output and large recordings
+MUJOCO_LOG.TXT
+*.log
+recordings/
+*.mp4
+*.mov
+*.avi
+.DS_Store

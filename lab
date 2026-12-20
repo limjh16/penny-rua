@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+exec ./dev env MUJOCO_GL=glfw "$PWD/rua/.venv/bin/python" "$PWD/penny-rua/trial_lab.py"

@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penny RUA · Trial lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:#172937;font:15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:1110px;margin:auto;padding:25px 22px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.4px}
+small,.muted,label{font-size:13px;color:#526572}label{font-weight:550}a{color:#07665f}
+section{padding:22px;border-radius:16px;border:1px solid #dbe2e6;background:white;min-width:0}aside{background:#fff1d6;border-radius:10px;padding:12px 16px;margin:18px 0;color:#714200}
+.grid,.fields{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}.fields{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #c7d2da;background:white;border-radius:8px;padding:10px;min-width:0}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:5px;color:#142935;font-weight:400;font-size:15px}textarea{resize:vertical}
+button{cursor:pointer;font-weight:600}button:hover{filter:brightness(.94)}button:disabled{opacity:.48;cursor:default}
+.primary{background:#00675e;color:white;border-color:#00675e}.dark{background:#172937;color:white;border-color:#172937}
+.timer{font:600 30px ui-monospace,monospace;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.panel{background:#f3f6f8;border-radius:10px;padding:14px;margin:12px 0}#status{font-size:13px;margin-top:7px}
+table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:10px 7px;border-bottom:1px solid #e5ebed}td:first-child,th:first-child{text-align:left}th{font-size:12px;color:#536574}
+img{width:100%;display:block;border-radius:10px;margin:13px 0}details{margin:10px 0}summary{cursor:pointer;color:#00675e;font-size:14px}
+.tag{font-weight:650;font-size:12px;letter-spacing:1px;color:#00675e}#msg{color:#95362c}#compare{margin-top:12px}#compare table{font-size:13px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:14px}section{padding:16px}}
+</style>
+<main><header><div><div class="tag">PENNY RUA &nbsp; / &nbsp; ARM 03</div><h1>Trial lab</h1></div><p class="muted">Local recording · No motor controls</p></header>
+<aside><b>Physical clearance unverified.</b> The arm previously hit the front OAK-D. Recheck both mounts and cable routing. Simulation results cannot authorize hardware motion.</aside>
+<div class="grid"><section>
+<h2>Record a physical trial</h2>
+<div class="fields"><label>Kick side<select id="side"><option>right</option><option>left</option></select></label>
+<label>Glide lean<select id="carve"><option value="0">Tucked</option><option value="-1">Full left</option><option value="-0.5">Half left</option><option value="0.5">Half right</option><option value="1">Full right</option></select></label>
+<label>Surface<input id="floor" placeholder="e.g. tile"></label></div>
+<details><summary>Measured setup · mm</summary><p class="muted">Measure from deck centre toward the OAK (+). Leave unknown values blank. Filled values override the simulation defaults and are saved with both trial types. Arm X refers to the base frame, 38.8 mm behind the pan axis.</p>
+<div class="fields" id="dims"></div></details>
+<div class="panel">
+<label><input type="checkbox" id="tele"> Read arm 3 joint feedback from local RUA</label>
+<div class="row" style="margin-top:10px"><span id="timer" class="timer">0.00 s</span><button class="dark" id="record">Start recording</button><button id="mark" disabled>Mark event</button></div>
+<div id="status" role="status">Manual measurements only</div></div>
+<p class="muted">Measure the deck centre from start to finish. Positive left and yaw mean leftward travel and counterclockwise rotation. Face the OAK forward.</p>
+<div class="fields"><label>Forward · cm<input id="forward_cm" type="number" step="any" placeholder="Required"></label><label>Left · cm<input id="left_cm" type="number" step="any"></label><label>Yaw · °<input id="yaw_deg" type="number" step="any"></label></div>
+<label>Notes<textarea id="notes" rows="2" placeholder="Wheel lift, contact, event times or setup changes"></textarea></label>
+<div class="row" style="margin-top:14px"><button id="save" class="primary" disabled>Save physical trial</button><button id="reset" disabled>Discard</button></div>
+</section><section><div class="row"><h2>Simulate the same stroke</h2><button id="sim" class="primary">Run simulation</button></div>
+<p class="muted">Decathlon Yamba 100 estimate · RIVER 3 · inverted OAK-D Pro W</p>
+<img src="/preview.png" alt="Simulated rig from the side and above, push, inverted OAK image">
+<p class="muted">Each run starts at rest and includes entry and recovery. Compare the latest saved trials for the selected kick and lean.</p>
+<div id="compare"></div><div id="bounds" class="muted"></div>
+</section></div>
+<p role="alert" id="msg"></p>
+<section style="margin-top:16px"><div class="row"><h2>Trial history</h2><a href="/trials.csv" download>Export CSV</a></div>
+<div style="overflow:auto"><table><thead><tr><th>Local time</th><th>Source</th><th>Kick / lean</th><th>Forward cm</th><th>Left cm</th><th>Yaw °</th><th>Time s</th><th>Samples</th><th>Trace</th></tr></thead><tbody id="history"></tbody></table></div>
+<p class="muted" id="empty">No saved trials yet.</p><small>JSON includes measurements, notes, event markers and available sensor or simulation samples.</small></section></main>
+<script>
+const $=id=>document.getElementById(id), val=id=>$(id).value, num=id=>val(id)===''?null:Number(val(id))
+const baseline={length:575,width:145,wheelbase:335,deck_top:92,arm_x:85,oak_x:266,river_x:-148}
+const dims={length:'Deck length',width:'Deck width',wheelbase:'Wheelbase',deck_top:'Deck height',arm_x:'Arm base X',oak_x:'OAK centre X',river_x:'RIVER centre X'}
+for(const [id,text] of Object.entries(dims))$('dims').insertAdjacentHTML('beforeend','<label>'+text+'<input type="number" step="any" placeholder="'+baseline[id]+'" id="'+id+'"></label>')
+let rows=[],trial=null,active=false,t0,tick,pending=false
+const config=()=>({side:val('side'),carve:num('carve'),dimensions_mm:Object.fromEntries(Object.keys(dims).map(k=>[k,num(k)]))})
+async function api(url,data){
+ const res=await fetch(url,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+ const out=await res.json()
+ if(!res.ok)throw Error(out.error||'Request failed')
+ return out
+}
+function line(t,values){const row=t.insertRow();for(const v of values)row.insertCell().textContent=v??'—';return row}
+async function refresh(){
+ rows=await api('/runs');$('history').replaceChildren();$('empty').hidden=!!rows.length
+ for(const r of rows){
+ const row=line($('history'),[new Date(r.utc).toLocaleString(),r.source,r.side+' / '+r.carve,r.forward_cm,r.left_cm,r.yaw_deg,r.seconds,r.sample_count])
+ row.title=r.floor+' '+r.notes
+ const a=document.createElement('a');a.href='/'+r.id+'.json';a.download=r.id+'.json';a.textContent='JSON';row.insertCell().append(a)
+ }
+ compare()
+}
+function compare(){
+ const find=s=>rows.find(r=>r.source===s&&r.side===val('side')&&r.carve===num('carve'))
+ const a=find('sim'),b=find('real'),table=document.createElement('table')
+ line(table,['Metric','Sim','Real','Real − sim'])
+ for(const [key,label] of Object.entries({forward_cm:'Forward cm',left_cm:'Left cm',yaw_deg:'Yaw °',seconds:'Elapsed s'}))
+ line(table,[label,a?.[key],b?.[key],a?.[key]!=null&&b?.[key]!=null?(b[key]-a[key]).toFixed(2):null])
+ $('compare').replaceChildren(table)
+}
+for(const key of ['side','carve'])$(key).onchange=()=>{compare();$('bounds').textContent=''}
+function error(e){$('msg').textContent=e.message}
+const elapsed=()=>Math.round(performance.now()-t0)/1000
+function status(){ $('status').textContent=trial.samples.length+' samples · '+trial.events.length+' events · '+trial.feedback_errors+' failed reads'+(trial.feedback_errors?' · Check RUA or use manual mode':'') }
+async function sample(){
+ if(!active||pending)return
+ pending=true
+ const t=elapsed()
+ try{const s=await api('/sample',{});if(active)trial.samples.push({t,...s})}catch(e){if(active)trial.feedback_errors++}
+ finally{pending=false;if(active){status();setTimeout(sample,180)}}
+}
+$('record').onclick=()=>{
+ if(active){
+  active=false;clearInterval(tick);trial.seconds=elapsed();$('timer').textContent=trial.seconds.toFixed(2)+' s'
+  $('record').disabled=true;$('record').textContent='Stopped';$('mark').disabled=true;$('save').disabled=$('reset').disabled=false;status();return
+ }
+ if(pending)return
+ $('msg').textContent='';active=true;t0=performance.now()
+ trial={...config(),started_utc:new Date().toISOString(),samples:[],events:[],feedback_errors:0}
+ for(const k of ['side','carve','tele','sim'])$(k).disabled=true
+ $('record').textContent='Stop recording';$('mark').disabled=false
+ tick=setInterval(()=>$('timer').textContent=elapsed().toFixed(2)+' s',50)
+ status();if($('tele').checked)sample()
+}
+$('mark').onclick=()=>{trial.events.push(elapsed());status()}
+function clear(){
+ trial=null;for(const k of ['record','tele','sim','side','carve'])$(k).disabled=false
+ $('save').disabled=$('reset').disabled=true;$('timer').textContent='0.00 s';$('record').textContent='Start recording'
+ for(const k of ['forward_cm','left_cm','yaw_deg','notes'])$(k).value=''
+ $('status').textContent='Ready for another trial'
+}
+$('reset').onclick=()=>{if(confirm('Discard unsaved measurements?'))clear()}
+$('save').onclick=async()=>{
+ if(num('forward_cm')===null)return error(Error('Enter forward displacement, including zero if stationary.'))
+ $('save').disabled=$('reset').disabled=true
+ try{
+ await api('/real',{...trial,forward_cm:num('forward_cm'),left_cm:num('left_cm'),yaw_deg:num('yaw_deg'),floor:val('floor'),notes:val('notes'),dimensions_mm:Object.fromEntries(Object.keys(dims).map(k=>[k,num(k)]))})
+ clear();$('msg').textContent='';await refresh()
+ }catch(e){error(e);if(trial)$('save').disabled=$('reset').disabled=false}
+}
+$('sim').onclick=async()=>{
+ for(const k of ['record','sim','side','carve'])$(k).disabled=true
+ $('sim').textContent='Checking…';$('msg').textContent=''
+ try{
+ const r=await api('/sim',config()),c=r.clearance_mm
+ $('bounds').textContent='Simulated minimum bounds in mm · OAK '+c.oak_d_pro_w+' · RIVER '+c.river3+' · adapter '+c.adapter
+ await refresh()
+ }catch(e){error(e)}finally{for(const k of ['record','sim','side','carve'])$(k).disabled=false;$('sim').textContent='Run simulation'}
+}
+window.onbeforeunload=e=>{if(trial){e.preventDefault();e.returnValue=''}}
+refresh().catch(error)
+</script></html>

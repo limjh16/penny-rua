@@ -1,0 +1,9 @@
+real deck -30 mm vs told: nudge 0.1 cm, kick 0.0 cm, turn -23.2 deg, trips 0, peak load 1.00
+real deck -20 mm vs told: nudge 13.6 cm, kick 23.5 cm, turn -23.6 deg, trips 0, peak load 0.80
+real deck -10 mm vs told: nudge 12.9 cm, kick 27.7 cm, turn -23.6 deg, trips 0, peak load 0.80
+real deck -5 mm vs told: nudge 11.4 cm, kick 28.5 cm, turn -23.6 deg, trips 0, peak load 0.80
+real deck +0 mm vs told: nudge 11.8 cm, kick 26.4 cm, turn -23.6 deg, trips 0, peak load 0.78
+real deck +4 mm vs told: nudge 12.5 cm, kick 28.1 cm, turn -23.6 deg, trips 0, peak load 0.77
+real deck +7 mm vs told: nudge 12.7 cm, kick 29.2 cm, turn -23.4 deg, trips 0, peak load 0.77
+real deck +10 mm vs told: nudge 13.7 cm, kick 31.0 cm, turn -22.3 deg, trips 0, peak load 0.80
+real deck +13 mm vs told: nudge 4.9 cm, kick -0.0 cm, turn -16.7 deg, trips 0, peak load 0.77

@@ -1,0 +1,257 @@
+{
+ "end": "reached",
+ "strokes": 19,
+ "failed": 0,
+ "hits": [],
+ "seconds": 116.6,
+ "distance": 0.039,
+ "log": [
+  {
+   "n": 0,
+   "tool": "turn",
+   "value": -0.524,
+   "sim_t": 4.619999999999713,
+   "pose": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 1,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 15.000000000001679,
+   "pose": [
+    0.026,
+    0.073,
+    -0.52
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 2,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 20.319999999999617,
+   "pose": [
+    0.175,
+    -0.012,
+    -0.519
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 3,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 25.719999999996624,
+   "pose": [
+    0.325,
+    -0.098,
+    -0.518
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 4,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 31.099999999993642,
+   "pose": [
+    0.474,
+    -0.183,
+    -0.517
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 5,
+   "tool": "turn",
+   "value": 0.524,
+   "sim_t": 36.49999999999864,
+   "pose": [
+    0.624,
+    -0.268,
+    -0.516
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 6,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 46.420000000010766,
+   "pose": [
+    0.607,
+    -0.343,
+    0.006
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 7,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 51.74000000001727,
+   "pose": [
+    0.779,
+    -0.342,
+    0.007
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 8,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 57.12000000002384,
+   "pose": [
+    0.951,
+    -0.341,
+    0.008
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 9,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 62.50000000003042,
+   "pose": [
+    1.123,
+    -0.339,
+    0.009
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 10,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 67.8800000000232,
+   "pose": [
+    1.295,
+    -0.338,
+    0.01
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 11,
+   "tool": "turn",
+   "value": 0.349,
+   "sim_t": 73.26000000001066,
+   "pose": [
+    1.467,
+    -0.336,
+    0.011
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 12,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 81.51999999999141,
+   "pose": [
+    1.481,
+    -0.388,
+    0.36
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 13,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 86.77999999997915,
+   "pose": [
+    1.642,
+    -0.328,
+    0.361
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 14,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 92.17999999996657,
+   "pose": [
+    1.803,
+    -0.267,
+    0.362
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 15,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 97.55999999995403,
+   "pose": [
+    1.964,
+    -0.206,
+    0.363
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 16,
+   "tool": "nudge",
+   "value": 0.135,
+   "sim_t": 102.95999999994145,
+   "pose": [
+    2.124,
+    -0.145,
+    0.364
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 17,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 110.15999999992466,
+   "pose": [
+    2.251,
+    -0.096,
+    0.365
+   ],
+   "ok": true,
+   "detail": null
+  },
+  {
+   "n": 18,
+   "tool": "kick",
+   "value": 0.173,
+   "sim_t": 115.49999999991222,
+   "pose": [
+    2.412,
+    -0.035,
+    0.366
+   ],
+   "ok": true,
+   "detail": null
+  }
+ ]
+}

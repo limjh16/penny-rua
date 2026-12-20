@@ -1,0 +1,14 @@
+baseline                     reached 6/6  cones hit 0  runs with trips 0  strokes 14  dist 0.07
+tip grip 0.3                 reached 6/6  cones hit 0  runs with trips 0  strokes 14  dist 0.06
+tip grip 0.2                 reached 6/6  cones hit 0  runs with trips 0  strokes 13  dist 0.07
+wheel drag 0.06              reached 6/6  cones hit 0  runs with trips 0  strokes 20  dist 0.06
+wheel drag 0.10              reached 6/6  cones hit 0  runs with trips 0  strokes 21  dist 0.07
+deck 15mm lower than told    reached 6/6  cones hit 0  runs with trips 0  strokes 14  dist 0.06
+deck 15mm higher than told   reached 0/6  cones hit 0  runs with trips 0  strokes 34  dist 2.47
+weak motors 1.9Nm            reached 6/6  cones hit 0  runs with trips 0  strokes 14  dist 0.07
+weak motors 1.2Nm            reached 6/6  cones hit 0  runs with trips 6  strokes 14  dist 0.07
++1kg on board                reached 6/6  cones hit 0  runs with trips 0  strokes 12  dist 0.05
++2kg on board                reached 6/6  cones hit 0  runs with trips 0  strokes 11  dist 0.07
+board 1.0kg                  reached 6/6  cones hit 0  runs with trips 0  strokes 14  dist 0.03
+camera noise 3cm 5deg        reached 6/6  cones hit 0  runs with trips 0  strokes 15  dist 0.07
+very loose trucks            reached 6/6  cones hit 0  runs with trips 0  strokes 14  dist 0.05
