@@ -1,8 +1,3 @@
-"""Skateboarding tools on top of RUA: nudge, kick and turn. These are what the agent calls.
-
-Each stroke is ONE continuous RUA move: hover, touch down, sweep, lift. The floor contact happens
-at waypoints, so the move still settles in free air and RUA reports it as completed.
-"""
 import math
 
 import numpy as np
@@ -34,7 +29,6 @@ class PennyTools:
                    key=lambda q: self.k.ik([*xy, -self.deck + .04], lean, q)[1])
 
     def stroke_steps(self, start, end, press, lean, speed, follow=0.0, spacing=.03):
-        """Joint waypoints for a straight fingertip stroke, solved with the arm's own model."""
         z = -self.deck; s, e = np.array(start, float), np.array(end, float)
         q, err = self.k.ik([*s, z + .04], lean[0], self._seed(s, lean[0]), 0.0)
         hover, worst = q, err
@@ -52,12 +46,10 @@ class PennyTools:
                 JobMove(waypoints=[JobWaypoint(at=self._j(x)) for x in path[:-1]], goal=self._j(path[-1]), max_joint_speed=speed)]
 
     def _swing(self, hover, xy, lean):
-        """Travel to the start of a stroke over a raised point, clear of the board."""
         high, _ = self.k.ik([*xy, -self.deck + .13], lean, hover, 0.0)
         return [JobMove(goal=self._j(high), max_joint_speed=self.speed), JobMove(goal=self._j(hover), max_joint_speed=1.5)]
 
     def kick_steps(self, a=.20, b=.30, run=.03, follow=.06, press=.012):
-        """Come down already moving, push, and lift off still moving, so the board coasts."""
         lean = lambda x: float(-.05 + .45 * np.clip((x - .205) / .12, 0, 1.1)); z = -self.deck
         points = [(a - run, z + .03), (a, z - press), (b, z - press), (b + follow, z + .045)]
         q, path = self._seed((points[0][0], 0), lean(points[0][0])), []

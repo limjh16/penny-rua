@@ -1,8 +1,3 @@
-"""The agent-facing tools: look, turn, kick, nudge. Serves them on a local socket, or runs an OpenAI loop.
-
-  .venv-rua/bin/python penny_agent.py serve gauntlet        # keep the arm connected, wait for tool calls
-  .venv-rua/bin/python penny_agent.py call turn '{"degrees": -20}'
-"""
 import asyncio, json, math, os, sys, time
 from pathlib import Path
 import numpy as np

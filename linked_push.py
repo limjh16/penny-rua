@@ -1,11 +1,10 @@
-"""Three linked closed-gripper strokes. Use --live for supervised hardware."""
 import argparse
 import asyncio
 import math
 
 from board_push import *
 
-SPEED = 2.5  # RUA controller ceiling, radians per second
+SPEED = 2.5
 RETURN_SPEED = math.radians(60)
 RETURN_LIFT = .020
 CONTACT_REACH = .235
@@ -47,7 +46,6 @@ async def execute(model, path):
             expected = np.r_[1.58, previous_up[1:]]
             if np.max(abs(q-expected)) >= .06:
                 raise RuntimeError("Expected previous raised sweep-end pose")
-            # Lift at the far side before returning across to the near side.
             path = [path[4], *path[1:]]
         check(model, state.measured_joints, state.gripper_opening, path)
         steps = [JobMove(goal=JobJointsGoal(joints=q.tolist()),

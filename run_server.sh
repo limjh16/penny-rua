@@ -1,5 +1,4 @@
 #!/bin/sh
-# Start the real RUA server plus the MuJoCo board. Usage: ./run_server.sh [course|none]
 cd "$(dirname "$0")"; D=${DIR:-/tmp/penny-srv}; PORT=${PORT:-8792}; mkdir -p $D; rm -f $D/stop $D/board.json $D/trace.npz
 rm -rf $D/cfg; cp -r rua/cfg $D/cfg
 RUA=${RUA_CHECKOUT:-$HOME/rua}/target/release/hebbian-rua-server

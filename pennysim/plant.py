@@ -1,8 +1,3 @@
-"""MuJoCo board + arm behind RUA's simulator socket. RUA plans and runs the arm; this is the physics.
-
-Writes the true board pose to <dir>/board.json (the demo's stand-in for an overhead camera) and
-every state to a trace for rendering the video afterwards.
-"""
 import json
 import os
 import sys
@@ -22,8 +17,8 @@ from .rig import Rig
 from .flow import FLOW, FLOW_COURSES
 from .skate import SKATE
 
-DELAY = 0.04                                  # the arm model's fitted command delay
-SLOPE = [245.0, 298.0, 328.0, 274.0, 265.0]   # reported load, percent per radian of lead
+DELAY = 0.04
+SLOPE = [245.0, 298.0, 328.0, 274.0, 265.0]
 
 
 def main(directory: Path, course: str, speed: float):

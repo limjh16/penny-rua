@@ -1,4 +1,3 @@
-"""Render a saved trace: chase camera, with an overhead map inset and captions. GPU (EGL)."""
 import json, math, sys
 from dataclasses import replace
 import imageio.v2 as imageio, mujoco, numpy as np

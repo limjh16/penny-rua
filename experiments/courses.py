@@ -11,7 +11,7 @@ def random_course(r):
     cones=[]; tries=0
     while len(cones)<5:
         tries+=1
-        if tries>200: cones,tries=[],0      # boxed in: start over
+        if tries>200: cones,tries=[],0
         c=(r.uniform(.8,2.1),r.uniform(-.9,.9),.05)
         if all(math.dist(c[:2],o[:2])>.75 for o in cones): cones.append(c)
     return (2.6,float(r.uniform(-.4,.4))),tuple(cones)

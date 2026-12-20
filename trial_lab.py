@@ -1,5 +1,3 @@
-"""Loopback trial notebook. No robot write API. Telemetry is opt-in per recording."""
-
 import csv
 import io
 import json
@@ -33,7 +31,6 @@ COLUMNS = [
 
 
 def feedback():
-    # Fixed local endpoint, read-only, no user-provided command or URL.
     out = subprocess.run(
         [str(RUA), "state", "--api-url", "http://127.0.0.1:8792"],
         capture_output=True,

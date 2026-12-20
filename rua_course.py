@@ -1,4 +1,3 @@
-"""Drive an obstacle course through the real RUA server: look, pick one tool, repeat."""
 import asyncio, json, math, os, sys, time
 from pathlib import Path
 import numpy as np
@@ -10,11 +9,11 @@ D = Path(os.environ.get("DIR", "/tmp/penny-srv"))
 board = lambda: json.loads((D / "board.json").read_text())
 
 
-class Limits:            # measured through RUA by experiments/rua_calibrate.py
+class Limits:
     MAX_TURN, MAX_NUDGE, MAX_KICK = math.radians(29.8), .135, .173
 
     @staticmethod
-    def turn_shift(v):      # a turn also slides the board a little
+    def turn_shift(v):
         a = abs(math.degrees(v)); g = [0, 6.3, 10.6, 17, 29.8]
         return float(np.interp(a, g, [0, .014, .012, .015, .025])), -math.copysign(float(np.interp(a, g, [0, .017, .028, .045, .073])), v)
 

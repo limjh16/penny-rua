@@ -3,7 +3,6 @@ from dataclasses import asdict
 from pennysim.rig import *
 k=Kinematics()
 print('mass', build(Board()).body_subtreemass[0])
-# reach map at floor level
 for lean in (-.3,0,.3,.6):
     row=[]
     for x in np.arange(.14,.46,.02):

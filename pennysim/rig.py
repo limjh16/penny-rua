@@ -1,4 +1,3 @@
-"""Run the board and arm: fingertip paths in the ARM frame (as RUA sees them), and measurements."""
 import math
 from dataclasses import dataclass
 
@@ -9,7 +8,6 @@ from .board import ARM_XML, JOINTS, REST, Board, build
 
 
 class Kinematics:
-    """The arm alone with a fixed base: what RUA plans with. Position first, finger direction second."""
 
     def __init__(self):
         self.m = mujoco.MjModel.from_xml_path(str(ARM_XML))
@@ -24,11 +22,6 @@ class Kinematics:
         return self.d.site_xpos[self.site].copy(), self.d.site_xmat[self.site].reshape(3, 3).copy()
 
     def ik(self, p, lean, q0, roll=None):
-        """p: tip position. lean: radians the fingers lean outward from straight down.
-
-        The fingers stay in the vertical plane through the pan axis, as on the real arm.
-        Returns joints and the position error in metres.
-        """
         pan_xy = np.array([0.0388, 0.0])
         out = np.array(p[:2]) - pan_xy
         out = out / max(np.linalg.norm(out), 1e-6)
@@ -58,7 +51,7 @@ class Report:
 
 
 class Rig:
-    MAX_JOINT_SPEED = 2.5          # RUA's SO-101 ceiling
+    MAX_JOINT_SPEED = 2.5
 
     def __init__(self, b: Board = Board(), kin: Kinematics | None = None, model=None):
         self.b, self.m = b, model or build(b)
@@ -97,7 +90,6 @@ class Rig:
         if self.on_frame:
             self.on_frame(self)
         lag = np.abs(target - self.d.qpos[self.qa])
-        # RUA trips when lag exceeds commanded speed * 0.11 s + 0.1 rad.
         allowed = .1 + .11 * np.abs(target - self._last) / self.m.opt.timestep
         self._last = np.array(target)
         s = self.s
@@ -129,7 +121,6 @@ class Rig:
         self.q = q.copy()
 
     def line(self, a, b, speed, lean_a, lean_b, ease=True, roll=0.0):
-        """Straight fingertip path in the arm frame, solved every 10 mm like a waypoint job."""
         a, b = np.asarray(a, float), np.asarray(b, float)
         n = max(2, int(np.linalg.norm(b - a) / .01) + 1)
         knots, q = [self.q.copy()], self.q
@@ -151,7 +142,6 @@ class Rig:
         self.q = knots[-1].copy()
 
     def path(self, points, leans, speed, roll=0.0, ramp=.2):
-        """One continuous move through the points with smooth ends, like a RUA move with waypoints."""
         pts = [np.asarray(p, float) for p in points]
         q, knots, at, dist = self.q, [self.q.copy()], [0.], 0.
         for a, b, la, lb in zip(pts, pts[1:], leans, leans[1:]):
@@ -164,7 +154,7 @@ class Rig:
         knots, at = np.array(knots), np.array(at)
         rate = (np.abs(np.diff(knots, axis=0)).max(1) / np.diff(at)).max()
         v = min(speed, self.MAX_JOINT_SPEED * .9 / rate)
-        ramp = max(ramp, v * rate / 5.0)                # RUA's 5 rad/s^2
+        ramp = max(ramp, v * rate / 5.0)
         if v * ramp > dist:
             ramp = math.sqrt(dist * rate / 5.0) if dist * rate / 5.0 > ramp * ramp else ramp
             v = dist / ramp
@@ -182,17 +172,12 @@ class Rig:
 
     def stroke(self, start, end, *, press=.012, speed=.35, lean=(0., 0.), clearance=.04, coast=1.0, roll=0.0,
                follow=0.0, dwell=.25):
-        """Reach over, press the closed fingertips on the floor, sweep start->end (arm-frame xy), lift, coast.
-
-        follow > 0 lifts off while still moving (a kick, then coasting). Otherwise the fingertips
-        stop and hold the board for dwell seconds before lifting (a precise nudge).
-        """
         self._reset_stats()
         p0, t0 = self.pose(), self.d.time
         z = self.floor_z(); s, e = np.array(start, float), np.array(end, float)
         q, err = self.k.ik([*s, z + clearance], lean[0], self._seed(start, lean[0]), roll)
         self.s["ik"] = max(self.s["ik"], err)
-        high, _ = self.k.ik([*s, z + .13], lean[0], q, roll)      # swing over high, then come down
+        high, _ = self.k.ik([*s, z + .13], lean[0], q, roll)
         up = self.q.copy(); up[1] -= .25
         if self.s_swung: self.joints_to(up, 1.2)
         self.s_swung = True

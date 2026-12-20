@@ -1,4 +1,3 @@
-"""Find strokes that work over a range of unknowns, not just at the nominal guesses."""
 import json, os, sys, time
 from dataclasses import replace
 from multiprocessing import Pool

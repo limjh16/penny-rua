@@ -1,5 +1,3 @@
-"""Offline only. Build a complete candidate in a private world before releasing its trace."""
-
 import math
 from dataclasses import asdict
 
@@ -21,7 +19,6 @@ def preview(sequence, board=FLOW):
 
     def frame(r):
         nonlocal height
-        # Lowest point on each oriented cylinder, relative to floor.
         for g in r.wheels:
             z = abs(r.d.geom_xmat[g, 8])
             bottom = (

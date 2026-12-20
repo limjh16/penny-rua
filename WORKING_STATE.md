@@ -1,3 +1,15 @@
+# Blended return between repeated strokes
+
+The repeated forward primitive now begins returning the pan toward the next
+planting side after the first third of its upward exit, while continuing to
+lift. It arrives directly at the next near-up pose, removing the separate
+far-hover stop and return phase. The planted push is unchanged. The recovery
+is checked against the existing model and timed to the existing speed,
+acceleration and jerk caps. A final standalone stroke retains its original
+raised ending. This change has not been run on hardware.
+
+---
+
 # Latest tuning checkpoint
 
 The current accepted stroke uses a planting point 50 mm inward toward the arm base and a bowl-shaped sweep. The first 55 percent of the sweep remains low; the remainder curves upward during the sweep. The descent remains vertical, the gripper remains closed, and the inward tilt and 80–124.12 degree pan arc are retained. Every phase retains the 2.5 rad/s cap. Linked three-stroke tests completed successfully.

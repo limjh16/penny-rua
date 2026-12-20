@@ -1,11 +1,3 @@
-"""Two tools for the LLM: look and skate_to. One skate_to call skates the whole course.
-
-The tool picks the line between the cones, kicks, carves, learns how this board turns and re-plans after every
-stroke. It only comes back when it has arrived or when it needs a decision.
-
-  BOARD=flow .venv-rua/bin/python skate_agent.py serve park
-  .venv-rua/bin/python skate_agent.py call skate_to '{}'
-"""
 import sys
 from skate_rua import *
 from hebbian_rua import RuaClient
@@ -53,7 +45,7 @@ class SkateAgent:
                         if S.end is None: await s.tick(g, lim)
                     for _ in range(70): await s.tick(np.array(REST), np.full(5, 1.2))
                 why = S.end
-            except Exception as e:                  # RUA stopped the arm: recover once or twice before bothering the LLM
+            except Exception as e:
                 trips += 1; print("recovering", repr(e)[:300], flush=True)
                 if trips > 2: why = "arm stopped by RUA three times"
                 else: await asyncio.sleep(1); print(await self.ready(), flush=True)
@@ -65,8 +57,6 @@ class SkateAgent:
 
 
 async def serve(course):
-    # The streaming path solves IK again and retries automatically. Neither the
-    # resulting trajectory nor its recovery is covered by the offline preflight.
     if FLOW.river:
         raise RuntimeError("Photo rig is offline only. Use ./dev ./penny-rua/lab from the project root.")
     async with RuaClient(f"http://127.0.0.1:{os.environ.get('PORT', 8792)}") as c, c.session(record=False):

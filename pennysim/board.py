@@ -1,8 +1,3 @@
-"""An SO-101 bolted to an unpowered penny board, on a floor. All numbers are SI.
-
-Board numbers are from published 22-inch penny specs where they exist; the rest (marked GUESS)
-must be measured on the real board. World +X is the way the board points at the start.
-"""
 import math
 import os
 from dataclasses import dataclass, field
@@ -18,15 +13,17 @@ import mujoco
 warnings.filterwarnings("ignore", message="Attach conflict")
 
 ROOT = Path(__file__).resolve().parents[1]
-ARM_XML = ROOT.parent / "board-config/so101/board-model/robot-soft-gripper-camera.xml"
+_DEPLOYED_ARM_XML = ROOT.parent / "board-config/so101/board-model/robot-soft-gripper-camera.xml"
+_CAPTURED_ARM_XML = ROOT / "hardware-state/board-config/so101/board-model/robot-soft-gripper-camera.xml"
+ARM_XML = Path(os.environ.get("PENNY_ARM_XML", str(
+    _DEPLOYED_ARM_XML if _DEPLOYED_ARM_XML.exists() else _CAPTURED_ARM_XML)))
 JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"]
-TRUCK_LIMIT = 20.0               # degrees: MjSpec reads joint ranges in degrees
+TRUCK_LIMIT = 20.0
 REST = [0.0, -1.70, 1.55, 1.2, 0.0]
 
 
 @dataclass(frozen=True)
 class RiverRig:
-    # Full box extents in board axes. +X runs from the power station to the arm.
     size: tuple = (.212, .255, .113)
     mass: float = 3.55
     x: float = -.148
@@ -43,30 +40,29 @@ class Board:
     length: float = 0.56
     width: float = 0.152
     wheelbase: float = 0.289
-    deck_top: float = 0.10          # GUESS: floor to deck top
-    board_mass: float = 1.9         # complete board
+    deck_top: float = 0.10
+    board_mass: float = 1.9
     wheel_radius: float = 0.0295
     wheel_width: float = 0.045
     wheel_mass: float = 0.10
-    wheel_y: float = 0.055          # GUESS: wheel centre from the middle line
-    truck_angle: float = math.radians(45)   # steering axis from horizontal
-    truck_stiffness: float = 20.0   # GUESS: N m/rad about the steering axis (bushings)
-    rolling_coefficient: float = 0.015      # GUESS: drag / weight, bearings plus urethane
+    wheel_y: float = 0.055
+    truck_angle: float = math.radians(45)
+    truck_stiffness: float = 20.0
+    rolling_coefficient: float = 0.015
     wheel_friction: float = 0.8
-    tip_friction: float = 0.8       # GUESS: TPU fingers on the floor
-    arm_x: float = 0.13             # arm base from the board's middle
+    tip_friction: float = 0.8
+    arm_x: float = 0.13
     arm_yaw: float = 0.0
-    ballast_mass: float = 0.0       # e.g. the battery
+    ballast_mass: float = 0.0
     ballast_x: float = -0.15
-    torque_limit: float = 2.94      # 12 V STS3215; the 7.4 V servo is about 1.9
-    wrist_mass: float = 0.0         # weight strapped to the gripper, to lean the board
+    torque_limit: float = 2.94
+    wrist_mass: float = 0.0
     cone_height: float = 0.20
     river: RiverRig | None = None
-    obstacles: tuple = field(default=())    # (x, y, radius)
+    obstacles: tuple = field(default=())
 
 
 def fit_river(deck, r):
-    # Fixed to the deck. Separate bodies keep shoulder/payload contacts enabled.
     dark, tape = [.085, .09, .105, 1], [.52, .53, .54, 1]
     def box(name, pos, size, mass=0., color=dark):
         parent = deck.add_body(name=name, pos=pos) if mass else deck
@@ -89,7 +85,6 @@ def fit_river(deck, r):
                       size=[.006, .0005, 0], pos=[front,y,r.oak_size[2]/2],
                       quat=[2**-.5,0,2**-.5,0], rgba=[.21,.25,.29,1],
                       contype=0, conaffinity=0, mass=0)
-    # MuJoCo looks along local -Z, image up is local +Y. Raw image is inverted.
     deck.add_camera(name="oak_rgb", pos=[front+.001,0,r.oak_size[2]/2],
                     xyaxes=[0,1,0, 0,0,-1], fovy=72)
     for i, y in enumerate((-.054,.054)):
@@ -108,7 +103,7 @@ def build(b: Board = Board(), timestep: float = 0.002) -> mujoco.MjModel:
     s.visual.headlight.ambient = [0.35] * 3
     s.add_texture(name="grid", type=mujoco.mjtTexture.mjTEXTURE_2D, builtin=mujoco.mjtBuiltin.mjBUILTIN_CHECKER,
                   rgb1=[.82, .83, .85], rgb2=[.72, .74, .77], width=200, height=200)
-    mat = s.add_material(name="grid", texrepeat=[5, 5], texuniform=True)   # 0.2 m squares
+    mat = s.add_material(name="grid", texrepeat=[5, 5], texuniform=True)
     mat.textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = "grid"
     w = s.worldbody
     w.add_light(pos=[0, 0, 4], dir=[0.2, 0.2, -1], type=mujoco.mjtLightType.mjLIGHT_DIRECTIONAL)
@@ -140,8 +135,6 @@ def build(b: Board = Board(), timestep: float = 0.002) -> mujoco.MjModel:
         payload = r.mass + r.plug_mass + r.oak_mass + r.tape_mass
     drag = b.rolling_coefficient * (b.board_mass + payload + .712680429 + b.ballast_mass + b.wrist_mass) * 9.81 * b.wheel_radius / 4
     for end, sign in (("front", 1), ("rear", -1)):
-        # The hanger turns about an axis in the board's middle plane. Leaning the deck to a side
-        # turns the front axle into the lean and the rear axle out of it, as on a real board.
         axle_z = b.wheel_radius - b.deck_top
         t = deck.add_body(name=f"truck_{end}", pos=[sign * b.wheelbase / 2, 0, axle_z])
         t.add_joint(name=f"truck_{end}", type=J.mjJNT_HINGE, pos=[0, 0, 0.02],
@@ -170,7 +163,6 @@ def build(b: Board = Board(), timestep: float = 0.002) -> mujoco.MjModel:
                 g.priority, g.friction = 1, [b.tip_friction, .005, .0001]
                 g.rgba = [.94,.93,.89,1] if b.river else [.2,.2,.2,1]
     if b.wrist_mass:
-        # its own body: the arm's links carry explicit inertias, which ignore added geoms
         arm.body("gripper_link").add_body(name="wrist_weight", pos=[0, 0, -.02]).add_geom(
             type=G.mjGEOM_CYLINDER, size=[.022, .02, 0], mass=b.wrist_mass, rgba=[.15, .15, .2, 1], contype=0, conaffinity=0)
     f = deck.add_frame(pos=[b.arm_x, 0, 0], quat=[math.cos(b.arm_yaw / 2), 0, 0, math.sin(b.arm_yaw / 2)])

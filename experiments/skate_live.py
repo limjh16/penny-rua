@@ -1,4 +1,3 @@
-"""Kick and carve through the real RUA server."""
 import asyncio, json, math, os, time
 from pathlib import Path
 import numpy as np

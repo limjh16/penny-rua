@@ -1,5 +1,3 @@
-"""Test physical trial capture with fixtures only, inside the project temp directory."""
-
 import json
 import tempfile
 from pathlib import Path

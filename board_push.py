@@ -1,4 +1,3 @@
-"""One arm 3 stroke from powered tuck. Default only checks the path."""
 import argparse
 import asyncio
 
@@ -14,8 +13,8 @@ from pennysim.rig import Kinematics
 from pennysim.skate import kick_poses
 
 OPEN = 0.5
-REACH = 0.300  # shorter lever for the right-side push
-HEIGHT = 0.001  # nominal tool centre above the floor, in metres
+REACH = 0.300
+HEIGHT = 0.001
 HOME = np.r_[0., TUCK]
 
 
@@ -23,7 +22,6 @@ def stroke(height=HEIGHT, reach=REACH):
     if not 0 < height < PUSH["hover"]:
         raise ValueError("Contact target must be above the floor and below hover")
     down, up = kick_poses(Kinematics(), deck=FLOW.deck_top, **{**PUSH, "press": -height, "reach": reach})
-    # Open on the outward reach, close while retracting well above the floor.
     return [
         (np.r_[.95, TUCK], .6, None),
         (np.r_[.95, up[1:]], .6, OPEN),
@@ -36,8 +34,6 @@ def stroke(height=HEIGHT, reach=REACH):
 
 
 def check(model, start, opening, path):
-    # Bound independent jaw timing by sampling the full opening range.
-    # Inflate clearance by the jaw travel between adjacent samples.
     guard = Sweep(model)
     guard.buffer += .002
     for goal, _, target in path:

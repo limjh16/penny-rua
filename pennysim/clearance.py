@@ -1,13 +1,7 @@
-"""Collision preflight for the photo rig. Distances are metres, joint angles radians."""
-
 import mujoco
 import numpy as np
 
-# Includes tape, protruding lenses and estimated placement error. Model the AC adapter
-# separately because it sticks out much farther than the tape. Never infer cable slack.
 KEEP_OUT = {"oak_d_pro_w": 0.020, "river3": 0.025, "adapter": 0.025}
-# Upper bound on distance from any joint axis to its downstream vertices (m).
-# Link lengths from the XML, rounded up, including the camera and jaw.
 RADII = np.array([0.60, 0.58, 0.44, 0.31, 0.24, 0.16])
 
 
@@ -16,12 +10,6 @@ class UnsafeStroke(ValueError):
 
 
 class Sweep:
-    """Check piecewise linear joint motion, including interiors of each segment.
-
-    The board transform cancels because both obstacles and arm base ride on it.
-    Each endpoint covers half the joint path length via the triangle inequality.
-    Subdivide when that bound cannot certify the clearance.
-    """
 
     def __init__(self, model):
         self.m, self.d = model, mujoco.MjData(model)
@@ -82,8 +70,6 @@ class Sweep:
         q = np.asarray(q, float).copy()
         if q.shape != (6,) or not np.isfinite(q).all():
             raise UnsafeStroke("Expected six finite angles")
-        # Accumulate arc length between exact queries. This certifies all the
-        # intermediate frames too, even when the motion reverses between samples.
         if self.previous is None:
             self.previous = q
             self.dist = self.distances(q)
