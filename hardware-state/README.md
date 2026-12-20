@@ -10,6 +10,8 @@ The speed cap remains 2.5 rad/s for every phase. The ground-contact push and upw
 
 Three-stroke linked tests of this shape completed with the arm holding and no fault. The older ten-stroke result below refers to the earlier flat sweep and separate lift. This new tuning preserves that prior checkpoint in Git history.
 
+Latest physical validation completed three linked strokes with the 0.70-second ground push and 1.98-second upward exit. RUA reported completed, then holding with no fault or active trip. The arm remained powered at the raised endpoint. Board displacement and fingertip force were not measured.
+
 ## Contents
 
 - board-config/so101/profiles contains the board controller configuration, including the disabled floor guard.
