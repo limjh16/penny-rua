@@ -48,6 +48,23 @@ def bowl_plan(plant, far_up, model):
     return qs, duration
 
 
+def split_bowl_timing(samples):
+    split = int(np.argmin(abs(samples[:,0]-
+        (samples[0,0]+ARC_LIFT_START*(samples[-1,0]-samples[0,0])))))
+    exit_samples = samples[split:]
+    t = np.linspace(0,1,201)
+    u = t**3*(10-15*t+6*t*t)
+    # Reparameterize the saved exit path, with zero speed at its ends.
+    exit_samples = np.array([
+        np.interp(u,np.linspace(0,1,len(exit_samples)),exit_samples[:,j])
+        for j in range(5)]).T
+    v = np.gradient(exit_samples,.005,axis=0)
+    a = np.gradient(v,.005,axis=0)
+    duration = max(.2,float(np.max(abs(v)))/SPEED,
+                   np.sqrt(float(np.max(abs(a)))/5.))
+    return samples[split].copy(), exit_samples, duration
+
+
 class StrokeStream:
     def __init__(self, job, arm, model, q):
         self.job, self.arm, self.model = job, arm, model
@@ -178,12 +195,16 @@ async def stream_strokes(count, resume_start=None):
             guard.check([*seed,0.])
 
         bowl_samples, bowl_duration = bowl_plan(plant,far_up,model)
-        print('Bowl sweep duration',round(bowl_duration,2),flush=True)
+        push_end, exit_samples, exit_duration = split_bowl_timing(bowl_samples)
+        span = float(np.max(abs(push_end-plant)))
+        push_duration = max(.2,1.875*span/SPEED,np.sqrt(5.78*span/5.),(60*span/80.)**(1/3))
+        print('Ground push seconds',round(push_duration,2),'upward exit seconds',round(exit_duration,2),flush=True)
         async with arm.interactive_job(max_joint_speed=SPEED) as job:
             streamer = StrokeStream(job,arm,model,q)
             for i,(goal,speed,_) in enumerate(path):
                 if goal is far_plant:
-                    await streamer.bowl(bowl_samples,bowl_duration)
+                    await streamer.move(push_end,SPEED)
+                    await streamer.bowl(exit_samples,exit_duration)
                 elif goal is not far_up:
                     await streamer.move(goal,speed,vertical=(goal is plant))
                 if i >= len(path)-4*count and (i-(len(path)-4*count))%4 == 3:

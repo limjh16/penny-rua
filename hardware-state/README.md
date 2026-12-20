@@ -6,7 +6,7 @@ This directory preserves the external hardware assets used by the working physic
 
 The planting point has been shifted 50 mm radially inward toward the arm base, retaining its Z target and inward finger tilt. The descent remains vertical. During the sweep, the first 55 percent stays low and the remaining portion blends upward to the raised endpoint, forming the bowl-shaped push and recovery accepted in physical testing.
 
-The speed cap remains 2.5 rad/s for every phase. The bowl sweep currently takes approximately 4.16 seconds because its trajectory timing accounts for its sampled joint speed and acceleration. The earlier 15 percent extra timing margin has been removed. One physical stroke at this timing completed successfully. The cap is not a claim that every segment reaches that speed.
+The speed cap remains 2.5 rad/s for every phase. The ground-contact push and upward exit now have separate timing. The ground push takes approximately 0.70 seconds and the upward exit approximately 2.68 seconds. Their intended path, depth, tilt and pan endpoints are retained. The reference comes to zero velocity at their transition without a position-settling gate. One physical test completed successfully. The earlier 15 percent extra timing margin has been removed. One physical stroke at this timing completed successfully. The cap is not a claim that every segment reaches that speed.
 
 Three-stroke linked tests of this shape completed with the arm holding and no fault. The older ten-stroke result below refers to the earlier flat sweep and separate lift. This new tuning preserves that prior checkpoint in Git history.
 
