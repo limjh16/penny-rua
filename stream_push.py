@@ -45,7 +45,7 @@ def bowl_plan(plant, far_up, model):
     acceleration = np.gradient(velocity,.005,axis=0)
     duration = max(1., float(np.max(abs(velocity)))/SPEED,
                    np.sqrt(float(np.max(abs(acceleration)))/5.))
-    return qs, duration*1.15
+    return qs, duration
 
 
 class StrokeStream:
