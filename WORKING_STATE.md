@@ -1,3 +1,11 @@
+# Latest tuning checkpoint
+
+The current accepted stroke uses a planting point 50 mm inward toward the arm base and a bowl-shaped sweep. The first 55 percent of the sweep remains low; the remainder curves upward during the sweep. The descent remains vertical, the gripper remains closed, and the inward tilt and 80–124.12 degree pan arc are retained. Every phase retains the 2.5 rad/s cap. Linked three-stroke tests completed successfully.
+
+See [hardware-state/README.md](hardware-state/README.md) for the current hardware capture. The following report preserves the earlier ten-stroke checkpoint before the inward shift and bowl-shaped exit.
+
+---
+
 # Working skateboard snapshot
 
 Saved after the successful ten-sweep run. The final read-only observation reported holding, torque enabled, closed gripper, no fault and no active trip. Taking this snapshot sent no motion.

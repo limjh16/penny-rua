@@ -2,6 +2,14 @@
 
 This directory preserves the external hardware assets used by the working physical stroke. These are saved copies. The current launch scripts still read the original parent-level folders.
 
+## Latest accepted motion
+
+The planting point has been shifted 50 mm radially inward toward the arm base, retaining its Z target and inward finger tilt. The descent remains vertical. During the sweep, the first 55 percent stays low and the remaining portion blends upward to the raised endpoint, forming the bowl-shaped push and recovery accepted in physical testing.
+
+The speed cap remains 2.5 rad/s for every phase. The bowl sweep currently takes approximately 4.79 seconds because its trajectory timing accounts for its sampled joint speed and acceleration. The cap is not a claim that every segment reaches that speed.
+
+Three-stroke linked tests of this shape completed with the arm holding and no fault. The older ten-stroke result below refers to the earlier flat sweep and separate lift. This new tuning preserves that prior checkpoint in Git history.
+
 ## Contents
 
 - board-config/so101/profiles contains the board controller configuration, including the disabled floor guard.

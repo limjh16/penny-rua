@@ -10,8 +10,42 @@ from hebbian_rua.client.contract.server_api import LivePose, QuaternionOrientati
 DT = .02
 RESET_SPEED = SPEED
 LIFT_SPEED = SPEED
+ARC_LIFT_START = .55  # remain planted through first 55 percent of sweep
 SWEEP_START = math.radians(80)
 SWEEP_END = 2.183756603524924 - math.radians(1)  # inside the measured physical stop
+
+
+def bowl_plan(plant, far_up, model):
+    k = Kinematics()
+    start_position, rotation = k.fk(plant)
+    end_height = k.fk(far_up)[0][2]
+    radial = start_position[:2]-np.array([.0388,0.])
+    lean = float(np.arctan2(np.dot(rotation[:2,2],radial/np.linalg.norm(radial)),
+                            -rotation[2,2]))
+    qs = []
+    seed = plant.copy()
+    guard = Sweep(model)
+    for t in np.linspace(0,1,201):
+        u = t**3*(10-15*t+6*t*t)
+        pan = plant[0]+u*(far_up[0]-plant[0])
+        floor_q = plant.copy()
+        floor_q[0] = pan
+        position, _ = k.fk(floor_q)
+        lift = np.clip((u-ARC_LIFT_START)/(1-ARC_LIFT_START),0.,1.)
+        lift = lift**3*(10-15*lift+6*lift*lift)
+        position[2] = start_position[2]+lift*(end_height-start_position[2])
+        seed, error = k.ik(position,lean,seed,float(plant[4]))
+        if error > .0005:
+            raise RuntimeError("Bowl path is unreachable")
+        guard.check([*seed,0.])
+        qs.append(seed.copy())
+    qs = np.asarray(qs)
+    # Bound sampled joint speed and acceleration of the curved path.
+    velocity = np.gradient(qs,.005,axis=0)
+    acceleration = np.gradient(velocity,.005,axis=0)
+    duration = max(1., float(np.max(abs(velocity)))/SPEED,
+                   np.sqrt(float(np.max(abs(acceleration)))/5.))
+    return qs, duration*1.15
 
 
 class StrokeStream:
@@ -58,6 +92,30 @@ class StrokeStream:
             elif wait < -.15:
                 raise RuntimeError("Streaming input fell behind schedule")
         self.q = goal.copy()
+
+
+    async def bowl(self, samples, duration):
+        n = int(np.ceil(duration/DT))
+        start = time.monotonic()
+        for i in range(n+1):
+            q = np.array([np.interp(i/n,np.linspace(0,1,len(samples)),samples[:,j])
+                          for j in range(5)])
+            position, rotation = self.k.fk(q)
+            w = np.empty(4)
+            mujoco.mju_mat2Quat(w,rotation.ravel())
+            await self.job.update(LivePose(position=position.tolist(),
+                orientation=QuaternionOrientation(
+                    quaternion=[float(x) for x in (*w[1:],w[0])])))
+            if i%10 == 0:
+                state=await self.arm.state()
+                if state.mode not in (ArmMode.holding,ArmMode.moving) or state.gripper_opening>=.04:
+                    raise RuntimeError("Bowl stream interrupted")
+            wait=start+(i+1)*DT-time.monotonic()
+            if wait>0:
+                await asyncio.sleep(wait)
+            elif wait < -.15:
+                raise RuntimeError("Bowl streaming input fell behind")
+        self.q=samples[-1].copy()
 
 
 async def stream_strokes(count, resume_start=None):
@@ -119,10 +177,15 @@ async def stream_strokes(count, resume_start=None):
                 raise RuntimeError("Vertical descent is unreachable")
             guard.check([*seed,0.])
 
+        bowl_samples, bowl_duration = bowl_plan(plant,far_up,model)
+        print('Bowl sweep duration',round(bowl_duration,2),flush=True)
         async with arm.interactive_job(max_joint_speed=SPEED) as job:
             streamer = StrokeStream(job,arm,model,q)
             for i,(goal,speed,_) in enumerate(path):
-                await streamer.move(goal,speed,vertical=(goal is plant))
+                if goal is far_plant:
+                    await streamer.bowl(bowl_samples,bowl_duration)
+                elif goal is not far_up:
+                    await streamer.move(goal,speed,vertical=(goal is plant))
                 if i >= len(path)-4*count and (i-(len(path)-4*count))%4 == 3:
                     state = await arm.state()
                     if state.mode not in (ArmMode.holding,ArmMode.moving):
