@@ -1,0 +1,14 @@
+{
+  "last_run": "Ten strokes completed",
+  "mode": "holding",
+  "measured_joints": [
+    2.1607468917066397,
+    0.7964809359511886,
+    -0.4682963902515597,
+    1.440046616727766,
+    0.012594384431239496
+  ],
+  "gripper_opening": 0.02087832973362131,
+  "fault": null,
+  "active_trip": null
+}

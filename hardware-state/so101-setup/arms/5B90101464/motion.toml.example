@@ -1,0 +1,6 @@
+# Inactive candidate for arm 3. RUA loads only motion.toml.
+# Long simulated moves tripped the effort guard even at 2.5 rad/s.
+# Higher speeds have not been validated on hardware.
+[motion]
+default_joint_speed = 2.5
+max_joint_speed = 3.0

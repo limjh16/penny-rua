@@ -1,0 +1,8 @@
+#!/bin/bash
+# Arm 3 only. Use only on the board, with the arm supported at startup.
+set -eu
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT/rua"
+exec ../dev target/debug/hebbian-rua-server serve --local-only-no-remote-cameras \
+  --so101-serial 5B90101464 --profile-directory "$ROOT/board-config" \
+  --trace-directory "$ROOT/traces" --work-directory "$ROOT/.tools/tmp/robot"

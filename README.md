@@ -4,7 +4,7 @@ The tested hardware entry point is `stream_push.py`. See [WORKING_STATE.md](WORK
 
 The earlier agent tools below use older motion primitives and simulator observations. The tuned streaming primitive is not yet registered as a RUA agent tool.
 
-This repository currently depends on sibling `rua/` and parent-level `board-config/`, `so101-setup/` and `dev` from the Hebbian project. These external deployment assets are not bundled here yet. A clone of this repository alone cannot reproduce the full hardware setup.
+This repository currently depends on sibling `rua/` and parent-level `board-config/`, `so101-setup/` and `dev` from the Hebbian project. Saved copies of these external deployment assets are now included in [hardware-state](hardware-state/README.md). The current launch paths still use the parent-level layout; see that document for restoration requirements.
 
 ---
 

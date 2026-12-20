@@ -1,0 +1,60 @@
+{
+  "lower_limits": [
+    -2.0116808513423043,
+    -1.8481019423636567,
+    -1.7997917141362962,
+    -1.7675072107411096,
+    -2.8666875544301087
+  ],
+  "upper_limits": [
+    2.183756603524924,
+    1.769024755470685,
+    1.5795679615757712,
+    1.782124332426264,
+    2.9946530360809263
+  ],
+  "motion": {
+    "acceleration_limit": 5.0,
+    "jerk_limit": 80.0,
+    "settled_error_radians": 0.05,
+    "settle_dwell_seconds": 0.15,
+    "settle_timeout_seconds": 2.0
+  },
+  "surface_guard": null,
+  "self_collision": {
+    "penetration_tolerance_meters": 0.01,
+    "allowed_collision_pairs": []
+  },
+  "tracking_following_lag_seconds": 0.11,
+  "tracking_static_margin_radians": 0.1,
+  "max_joint_speed": 2.5,
+  "default_joint_speed": 2.5,
+  "frequency_hertz": 50.0,
+  "loop_deadline_seconds": 0.2,
+  "stream_goal_timeout_seconds": 0.5,
+  "joint_limit_recovery_tolerance_radians": 0.03490658503988659,
+  "gripper": {
+    "closed_radians": -0.14866165418194155,
+    "open_radians": 1.9820376601912142,
+    "position_tolerance_radians": 0.03,
+    "contact_dwell_seconds": 0.2
+  },
+  "joint_effort_limits": [
+    80.0,
+    80.0,
+    80.0,
+    80.0,
+    80.0
+  ],
+  "reported_load_percent_per_radian_of_lead": [
+    245.0,
+    298.0,
+    328.0,
+    274.0,
+    265.0
+  ],
+  "enable_checks": {
+    "preflight_drift_limit_radians": 0.02,
+    "enable_drift_limit_radians": 0.05
+  }
+}

@@ -1,0 +1,24 @@
+#!/bin/bash
+# Runs a command (or opens a shell) with every tool, cache and config kept inside this folder.
+#   ./dev                 open a shell in rua/
+#   ./dev <cmd> [args]    run one command in the current directory
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+T="$ROOT/.tools"
+REAL_HOME="${HEBBIAN_REAL_HOME:-$HOME}"
+export HEBBIAN_REAL_HOME="$REAL_HOME"
+export HOME="$T/home"
+export XDG_CONFIG_HOME="$HOME/.config" XDG_CACHE_HOME="$HOME/.cache" XDG_DATA_HOME="$HOME/.local/share" XDG_STATE_HOME="$HOME/.local/state"
+export TMPDIR="$T/tmp/"
+export CARGO_HOME="$T/cargo" RUSTUP_HOME="$T/rustup"
+export UV_CACHE_DIR="$T/uv/cache" UV_PYTHON_INSTALL_DIR="$T/uv/python" UV_TOOL_DIR="$T/uv/tools" UV_TOOL_BIN_DIR="$T/bin" UV_PYTHON_BIN_DIR="$T/bin" UV_PYTHON_PREFERENCE=only-managed
+export PNPM_HOME="$T/pnpm" npm_config_cache="$T/npm-cache" npm_config_prefix="$T/npm" npm_config_store_dir="$T/pnpm/store" npm_config_update_notifier=false COREPACK_HOME="$T/corepack"
+export PYTHONPYCACHEPREFIX="$T/pycache" HF_HOME="$T/huggingface"
+export SO101_SETUP_DIRECTORY="$ROOT/so101-setup"
+export HEBBIAN_NO_UPDATE_CHECK=1
+export CC=/usr/bin/clang CXX=/usr/bin/clang++ PROTOC="$T/protoc/bin/protoc"
+export PATH="$T/bin:$T/cargo/bin:$T/node/bin:$T/pnpm:$T/npm/bin:$T/protoc/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+[ -f "$REAL_HOME/.gitconfig" ] && export GIT_CONFIG_GLOBAL="$REAL_HOME/.gitconfig"
+if [ $# -eq 0 ]; then
+  cd "$ROOT/rua" && echo "hebbian shell (contained in $ROOT); 'exit' to leave" && exec /bin/bash --norc --noprofile
+fi
+exec "$@"
