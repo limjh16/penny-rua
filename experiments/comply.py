@@ -1,4 +1,3 @@
-"""Does softening only the vertical joints (shoulder lift, elbow, wrist) keep the wheels down during a kick?"""
 from experiments.sidekick import *
 K=None
 C=[(.279,.027,-.09,.021,-.19,.40,1.19,1.9,1.74,.6),(.324,.016,.36,.032,-.05,.24,1.19,1.9,1.61,.4),(.313,.028,.45,.035,.19,.22,1.32,1.9,1.59,.4)]

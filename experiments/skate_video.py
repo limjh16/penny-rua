@@ -1,4 +1,3 @@
-"""Real-time skating video: low chase camera, overhead map, stroke captions."""
 import json, math, sys
 from dataclasses import replace
 import imageio.v2 as imageio, mujoco, numpy as np

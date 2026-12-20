@@ -1,0 +1,13 @@
+#!/bin/bash
+set -e
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export HOME="$ROOT/.tools/home"
+export XDG_CONFIG_HOME="$HOME/.config" XDG_CACHE_HOME="$HOME/.cache" XDG_DATA_HOME="$HOME/.local/share" XDG_STATE_HOME="$HOME/.local/state"
+export TMPDIR="$ROOT/.tools/tmp/"
+export UV_CACHE_DIR="$ROOT/.tools/uv/cache" UV_PYTHON_INSTALL_DIR="$ROOT/.tools/uv/python" UV_TOOL_DIR="$ROOT/.tools/uv/tools" UV_PYTHON_DOWNLOADS=never
+export PIP_CACHE_DIR="$ROOT/.tools/pip-cache" PYTHONPYCACHEPREFIX="$ROOT/.tools/pycache" MUJOCO_LOG_PATH="$ROOT/.tools/tmp/MUJOCO_LOG.TXT"
+export HF_HOME="$ROOT/.tools/huggingface" TORCH_HOME="$ROOT/.tools/torch"
+export CARGO_HOME="$ROOT/.tools/cargo" RUSTUP_HOME="$ROOT/.tools/rustup"
+export PATH="$ROOT/.tools/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+mkdir -p "$HOME" "$TMPDIR" "$ROOT/.tools/bin"
+exec "$@"

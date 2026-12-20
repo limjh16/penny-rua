@@ -1,11 +1,9 @@
-"""Kick with vertical compliance: hold a light floor force by adjusting finger height; sweep stiffly."""
 from experiments.sidekick import floor_force, wheels_down, roll
 from multiprocessing import Pool
 from pennysim.skate import *
 from pennysim.rig import Kinematics
 K=None; TUCK=np.array([0.,-1.0,1.3,.5,0.]); H=np.linspace(-.05,.11,17)
 def ladder(k,reach,lean):
-    """Shoulder/elbow/wrist for the fingertips at each height above the (level) floor."""
     P=[]; q=None
     for h in H[::-1]:
         z=-.10+h
@@ -27,8 +25,8 @@ def run(j):
         p=side*(r.ref[0]+mount)
         if p<td: h=h0
         elif p<lo:
-            if h>.012 and Fs[-2]<.3: h-=.30*.02               # come down at 0.3 m/s until touch
-            else: h+=np.clip(kz*(Fs[-2]-Ft),-.5,.5)*.02         # then give way above the target force
+            if h>.012 and Fs[-2]<.3: h-=.30*.02
+            else: h+=np.clip(kz*(Fs[-2]-Ft),-.5,.5)*.02
         else: h+=.5*.02
         h=float(np.clip(h,-.05,.11)); g=at(T,h); g[0]=end; r.tick(g,V); n+=1; Fs.append(floor_force(r)); L.append((Fs[-1],wheels_down(r)))
     v=r.speed(); y=r.pose()[2]; s=TUCK.copy(); s[0]=side*1.4-mount; tt=r.d.time-t0

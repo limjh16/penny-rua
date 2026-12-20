@@ -1,4 +1,3 @@
-"""Push one assumption at a time until the course fails. 8 noisy runs per setting."""
 import collections, math
 from dataclasses import replace
 from multiprocessing import Pool

@@ -1,0 +1,23 @@
+[Unit]
+Description=RUA controller for the penny board arm (no automatic enable or motion)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bb
+SupplementaryGroups=dialout
+WorkingDirectory=/home/bb/rua
+Environment=SO101_SETUP_DIRECTORY=/home/bb/so101-setup
+Environment=HF_HOME=/home/bb/.cache/penny-hf
+Environment=UV_PYTHON_DOWNLOADS=never
+Environment=UV_PYTHON_PREFERENCE=only-system
+ExecStart=/home/bb/rua/target/debug/hebbian-rua-server serve --http-address 127.0.0.1:8792 --so101-serial 5B90101464 --profile-directory /home/bb/board-config --local-only-no-remote-cameras --disable-camera-forwarding --trace-directory /home/bb/penny-motion/traces --work-directory /home/bb/penny-motion/work
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+LimitRTPRIO=90
+LimitMEMLOCK=infinity
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,37 @@
+{
+  "description": "Upside-down mount: 180 degrees about the optical Z axis; X right, Y down, Z forward.",
+  "image_rotation_degrees": 180,
+  "camera_to_upright": [
+    [
+      -1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "translation_unit": "meter",
+  "quaternion_xyzw": [
+    0,
+    0,
+    1,
+    0
+  ]
+}

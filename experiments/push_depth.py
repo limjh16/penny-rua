@@ -1,4 +1,3 @@
-"""Offline approximation of the powered-tuck push. Run as experiments.push_depth."""
 import mujoco
 import numpy as np
 
@@ -13,7 +12,7 @@ def trial(height, reach):
     check(r.m, HOME, 0., path)
     r.MARGIN = .1
     r.guard = Sweep(r.m)
-    r.command_guard = None  # check() above covers the commanded path with jaw motion
+    r.command_guard = None
     r.d.qpos[r.qa] = HOME
     r.d.qvel[:] = 0
     r.d.ctrl[r.act] = HOME
@@ -49,7 +48,6 @@ def trial(height, reach):
         delta = goal-start
         jaw = r.d.ctrl[-1]
         target = jaw if opening is None else 1.5*opening
-        # Smooth joint interpolation with bounded speed and acceleration.
         span = max(abs(delta))
         n = int(np.ceil(max(1.875*span/speed, np.sqrt(6*span/5))/r.DT))
         for t in np.arange(1, n+1)/n:

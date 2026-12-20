@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RUA operator</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1012;--panel:#15191c;--line:#2a3136;--text:#e6eaec;--muted:#93a0a8;--go:#58c98b;--warn:#e9b14f;--bad:#ff7272}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg);color:var(--text);font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:8px 12px;border-bottom:1px solid var(--line)}
+h1{font-size:15px;margin:0}h2{font-size:13px;margin:0;font-weight:600}
+#status{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1}
+#phase{font-size:17px;font-weight:650;white-space:nowrap}
+#phase::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--muted)}
+#phase[data-tone=go]::before{background:var(--go)}#phase[data-tone=warn]::before{background:var(--warn)}#phase[data-tone=bad]::before{background:var(--bad)}
+#detail{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#connection.bad{color:var(--bad)}#connection{color:var(--muted);white-space:nowrap}
+button,input,select,textarea{font:inherit;color:var(--text);background:#0f1315;border:1px solid #3a444a;border-radius:5px;padding:6px 9px}
+button{cursor:pointer}button:hover{background:#222a2e}button:disabled,select:disabled,textarea:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid #8ab8ff;outline-offset:1px}
+button.primary{background:#23633f;border-color:#37875a;font-weight:600}button.primary:hover{background:#2b774c}
+#stop{background:#b3262e;border-color:#df5058;color:#fff;font-size:15px;font-weight:700;padding:8px 30px}#stop:hover{background:#cf343c}
+main{min-height:0;display:grid;gap:8px;padding:8px;grid-template-columns:290px minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"control map camera" "control map log"}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line);min-height:38px}
+.control{grid-area:control;overflow-y:auto}.map{grid-area:map}.cam{grid-area:camera}.log{grid-area:log}
+.section{padding:10px;border-bottom:1px solid var(--line)}
+.control>*{flex-shrink:0}
+#prompt{display:block;width:100%;height:92px;resize:vertical;margin:6px 0 8px}
+#start{width:100%}
+.error{color:var(--bad);white-space:pre-wrap}.error:not(:empty){margin-top:7px}
+.dim{color:var(--muted)}.small{font-size:12px}
+#decision{margin:3px 0 0}
+details>summary{cursor:pointer;font-weight:600}details[open]>summary{margin-bottom:9px}
+label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:end;margin-top:8px}.row input{width:84px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}.form-grid input,.form-grid select{width:100%}
+.check{flex-direction:row;align-items:center;margin:9px 0}
+.tabs{display:flex;gap:4px}.tabs button{padding:3px 9px;font-size:12px}.tabs button.active{background:#2f3a40;border-color:#75858e}
+.canvas-box{flex:1;min-height:0;container-type:size;display:grid;place-items:center;position:relative}
+#map{display:block;width:min(100cqw,100cqh);height:min(100cqw,100cqh)}#map.armed{cursor:crosshair;touch-action:none}
+#hover{position:absolute;right:10px;top:6px;font:12px ui-monospace,monospace;color:var(--muted);pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:3px 13px;padding:6px 10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;border:1px solid #ffffff30}
+#camera{flex:1;min-height:0;width:100%;object-fit:contain;background:#080a0b}
+#output{flex:1;min-height:0;margin:0;overflow:auto;padding:8px 10px;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#output .warn{color:var(--warn)}#output .agent{color:#9cc6ff}#output .dim{opacity:.75}
+footer{display:flex;flex-wrap:wrap;gap:2px 18px;padding:5px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}a{color:#9cc6ff}
+@media(max-width:1000px){body{height:auto;display:block}header{position:sticky;top:0;z-index:2;background:var(--bg);flex-wrap:wrap}main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"control" "camera" "map" "log"}.canvas-box{flex:none;height:min(94vw,640px)}#camera{flex:none;aspect-ratio:1.6}#output{flex:none;height:300px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>RUA</h1>
+  <div id="status" aria-live="polite"><span id="phase">Connecting</span><span id="detail"></span></div>
+  <span id="connection">Connecting</span>
+  <button id="stop" type="button">STOP</button>
+</header>
+<main>
+  <section class="panel control">
+    <form id="astra-form" class="section">
+      <label for="prompt"><h2>Prompt</h2></label>
+      <textarea id="prompt" maxlength="2000" spellcheck="false" required>Keep moving forward. If something gets in the way, back up and steer around it, then carry on forward.</textarea>
+      <button id="start" class="primary" type="submit">Start</button>
+      <div id="error" class="error" role="alert"></div>
+    </form>
+    <div class="section"><h2>Agent decision</h2><p id="decision" class="dim">None yet</p><div id="reason" class="dim small"></div></div>
+    <details class="section"><summary>Run forward without the agent</summary>
+      <form id="run-form"><label>When blocked<select id="run-policy"><option value="wait">Wait, then continue</option><option value="avoid">Back up and steer around (rear not checked)</option><option value="stop">Stop for good</option></select></label>
+      <div class="row"><button class="primary" id="run-live" type="submit">Run forward</button><button type="button" id="run-check">Check only</button></div></form>
+    </details>
+    <details class="section" id="goal-tools"><summary>Test a goal (no movement)</summary>
+      <div class="dim small">While this is open, click the map to set a goal, or Shift-click to set the start. Off during a run.</div>
+      <form id="goal-form"><div class="row"><label>x right (m)<input type="number" id="gx" min="-4" max="3.99" step="0.05" value="0" required></label><label>z forward (m)<input type="number" id="gz" min="0" max="7.99" step="0.05" value="0.3" required></label></div>
+      <div class="row"><button type="submit">Set goal</button><button type="button" id="clear">Clear goal</button><button type="button" id="reset">Reset map</button></div></form>
+    </details>
+    <details class="section"><summary>Map settings</summary><form id="settings-form"><div class="form-grid">
+    <label>Grid cell size<select name="resolution"><option value="0.05">5 cm · fine</option><option value="0.1">10 cm · coarse</option></select></label>
+    <label>Robot radius (m)<input name="robot_radius" type="number" min="0.02" max="1" step="0.01"></label>
+    <label>Extra clearance (m)<input name="safety_margin" type="number" min="0" max="0.75" step="0.01"></label>
+    <label>Min obstacle height (m)<input name="obstacle_min_height" type="number" min="0.02" max="0.5" step="0.01"></label>
+    <label>Max obstacle height (m)<input name="obstacle_max_height" type="number" min="0.2" max="3" step="0.05"></label>
+    <label>Obstacle hold (s)<input name="obstacle_hold_s" type="number" min="0" max="5" step="0.1"></label>
+    <label>Floor tolerance (m)<input name="ground_tolerance" type="number" min="0.01" max="0.12" step="0.005"></label>
+    <label>Floor noise growth (m/m²)<input name="ground_tolerance_growth" type="number" min="0" max="0.03" step="0.001"></label>
+    <label>Vertical support (m)<input name="obstacle_min_vertical_span" type="number" min="0" max="0.15" step="0.005"></label>
+    <label>Blind start zone (m)<input name="start_blind_radius" type="number" min="0" max="0.6" step="0.05"></label>
+    <label>Floor estimate<select name="floor_mode"><option value="auto">Automatic floor plane</option><option value="manual">Manual height / tilt</option></select></label>
+    <label>Camera height (m)<input name="camera_height" type="number" min="0.05" max="2" step="0.01"></label>
+    <label>Pitch down (deg)<input name="camera_pitch_deg" type="number" min="-30" max="30" step="0.5"></label>
+    <label>Roll right (deg)<input name="camera_roll_deg" type="number" min="-30" max="30" step="0.5"></label>
+  </div><label class="check"><input name="allow_unknown" type="checkbox">Allow unknown space in path previews</label><label class="check"><input name="ignore_below_camera" type="checkbox">Ignore everything below the camera</label><button type="submit">Apply settings</button></form></details>
+    <div id="message" class="section error" role="status" hidden></div>
+  </section>
+  <section class="panel map"><div class="bar"><h2>Costmap</h2><span id="plan-status" class="dim"></span><div class="tabs"><button type="button" data-range="3">3 m</button><button type="button" data-range="8">8 m</button></div></div>
+    <div class="canvas-box"><canvas id="map" width="1000" height="1000" aria-label="Live obstacle map, robot at bottom centre"></canvas><span id="hover"></span></div>
+    <div class="legend"><span><i style="background:#0b0e10"></i>Unknown</span><span><i style="background:#2c4650"></i>Free</span><span><i style="background:#ff6b6b"></i>Obstacle</span><span><i style="background:#6b5030"></i>Clearance</span><span><i style="background:#6d60a5"></i>Blind zone, assumed clear</span><span><i style="background:#58e0a0"></i>Route</span><span><i style="background:#ffffff"></i>Lane being checked</span></div>
+  </section>
+  <section class="panel cam"><div class="bar"><h2>Camera</h2><span id="mask-legend" class="dim small" hidden>green floor · red obstacle · blue unreliable</span><div class="tabs"><button class="active" data-view="rgb" type="button">RGB</button><button data-view="depth" type="button">Depth</button><button data-view="ground" type="button">Floor</button></div></div><img id="camera" alt="Live robot camera"></section>
+  <section class="panel log"><div class="bar"><h2>Log</h2><span id="log-source" class="dim"></span></div><pre id="output"></pre></section>
+</main>
+<footer><span id="latency"></span><span id="floor"></span><span id="ir"></span><span id="seq"></span><a id="viewer-link" href="#" target="_blank" rel="noopener">3D view</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),canvas=$('map'),ctx=canvas.getContext('2d');
+$('viewer-link').href=`http://${location.hostname}:8082`;
+const paletteRGB=[[11,14,16],[44,70,80],[255,107,107],[107,80,48],[109,96,165]];
+const names={waiting_camera:'Waiting for camera',camera_stale:'Camera data is stale',waiting_floor:'Looking for the floor',waiting_goal:'Waiting for a RUA / LLM goal',ready:'Path ready',paused:'Planning paused',no_reachable_frontier:'No reachable frontier in this view',start_blocked:'Start is inside obstacle clearance',start_unknown:'Start is in unknown space',goal_blocked:'Goal is inside obstacle clearance',goal_unknown:'Goal has not been observed',outside_grid:'Point is outside the grid',no_path:'No clear route to this goal'};
+const phases={idle:['Idle',''],interpreting:['Agent deciding','go'],starting:['Starting','go'],homing:['Homing arm','go'],moving:['Moving forward','go'],backing_up:['Backing up','go'],waiting:['Blocked, waiting','warn'],clearing:['Clear, about to move','warn'],stopping:['Stopping','warn'],stopped:['Stopped',''],completed:['Completed',''],failed:['Failed','bad'],interrupted:['Stopped','']};
+let state=null,view='rgb',range=3,settingsLoaded=false,submitting=false,stopSentAt=0;
+let lastSeq=0,lastTime=performance.now(),fps=0,httpMs=0,cameraBusy=false,logKey='',gridKey='';
+const gridCanvas=document.createElement('canvas'),gridCtx=gridCanvas.getContext('2d',{alpha:false});
+const box={left:56,top:14,size:930};
+const busy=()=>state?.astra_run?.state==='running'||state?.run?.state==='running'||state?.execution?.state==='active';
+const coord=(x,z)=>[box.left+(x/range+.5)*box.size,box.top+(1-z/range)*box.size];
+function eventPoint(e){const r=canvas.getBoundingClientRect(),px=(e.clientX-r.left)*1000/r.width,py=(e.clientY-r.top)*1000/r.height;return {x:Math.round(((px-box.left)/box.size-.5)*range*100)/100,z:Math.round((1-(py-box.top)/box.size)*range*100)/100}}
+const inMap=p=>Math.abs(p.x)<range/2&&p.z>=0&&p.z<range;
+function line(points,color,width,dash=[]){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();points.forEach((p,i)=>{const v=coord(...p);i?ctx.lineTo(...v):ctx.moveTo(...v)});ctx.stroke();ctx.setLineDash([])}
+function draw(){
+ ctx.fillStyle='#15191c';ctx.fillRect(0,0,1000,1000);if(!state)return;
+ const g=state.grid,key=`${state.sequence}:${state.config_version}:${state.timestamp}`;
+ if(key!==gridKey){gridCanvas.width=g.width;gridCanvas.height=g.height;const img=gridCtx.createImageData(g.width,g.height);for(let z=0;z<g.height;z++)for(let x=0;x<g.width;x++){const c=paletteRGB[g.cells[z*g.width+x]],j=((g.height-1-z)*g.width+x)*4;img.data[j]=c[0];img.data[j+1]=c[1];img.data[j+2]=c[2];img.data[j+3]=255}gridCtx.putImageData(img,0,0);gridKey=key}
+ const n=range/g.resolution;ctx.imageSmoothingEnabled=false;ctx.drawImage(gridCanvas,(g.width-n)/2,g.height-n,n,n,box.left,box.top,box.size,box.size);
+ ctx.save();ctx.beginPath();ctx.rect(box.left,box.top,box.size,box.size);ctx.clip();
+ const step=range>4?1:.5;
+ for(let v=0;v<=range;v+=step){line([[-range/2,v],[range/2,v]],'#ffffff18',1);line([[v-range/2,0],[v-range/2,range]],'#ffffff18',1)}
+ if(state.plan.path.length)line(state.plan.path,'#58e0a0',4,state.plan.uses_unknown?[10,8]:[]);
+ if(state.execution?.state==='active'&&state.execution.remaining_path)line(state.execution.remaining_path,'#fff',3);
+ const [sx,sz]=coord(...state.start);ctx.strokeStyle='#8ab8ff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(sx,sz,(state.config.robot_radius+state.config.safety_margin)/range*box.size,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#8ab8ff';ctx.beginPath();ctx.arc(sx,sz,7,0,Math.PI*2);ctx.fill();
+ if(state.goal){const [x,z]=coord(...state.goal);ctx.strokeStyle=state.plan.status==='ready'?'#58e0a0':'#e9b14f';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,z,10,0,Math.PI*2);ctx.moveTo(x-16,z);ctx.lineTo(x+16,z);ctx.moveTo(x,z-16);ctx.lineTo(x,z+16);ctx.stroke()}
+ if(state.stale){ctx.fillStyle='#0d1012cc';ctx.fillRect(box.left,box.top,box.size,box.size);ctx.fillStyle='#ff7272';ctx.font='28px system-ui';ctx.textAlign='center';ctx.fillText('No fresh depth data',box.left+box.size/2,box.top+box.size/2)}
+ ctx.restore();ctx.fillStyle='#93a0a8';ctx.font='17px system-ui';
+ for(let v=0;v<=range;v+=step){ctx.textAlign='right';ctx.fillText(v+' m',box.left-7,Math.max(28,coord(0,v)[1]+5));if(v>0&&v<range){ctx.textAlign='center';ctx.fillText(String(v-range/2),coord(v-range/2,0)[0],box.top+box.size+24)}}
+}
+function current(s){const a=s.astra_run??{state:'idle'},r=s.run??{state:'idle'};
+ if(a.state==='running')return {...a,agent:true};if(r.state==='running'||(r.started_at??0)>(a.started_at??0)){
+  const phase=r.state==='running'?(r.phase??'starting'):r.exit_code===0?'completed':[2,130,-2].includes(r.exit_code)?'stopped':'failed';return {...r,phase,agent:false}}
+ return {...a,agent:true}}
+function renderLog(lines){
+ const key=lines.join('\n');if(key===logKey)return;logKey=key;const out=$('output'),follow=out.scrollHeight-out.scrollTop-out.clientHeight<40,f=document.createDocumentFragment();
+ for(const raw of lines){const text=raw.length>400?raw.slice(0,200)+' …':raw,row=document.createElement('div');row.textContent=text;
+  if(/STOP \/ REPLAN|Blocked again|Error|refused|failed|interrupted|lost/.test(text))row.className='warn';else if(/gpt-|Mission:|Policy:|"tool"/.test(text))row.className='agent';else if(/VIRTUAL_ENV|hint:/.test(text))row.className='dim';f.append(row)}
+ out.replaceChildren(f);if(follow)out.scrollTop=out.scrollHeight}
+function render(s){
+ state=s;const now=performance.now();if(s.sequence!==lastSeq){const dt=(now-lastTime)/1000,r=(s.sequence-lastSeq)/dt;fps=lastSeq>0&&s.sequence>lastSeq?(fps?fps*.7+r*.3:r):0;lastTime=now;lastSeq=s.sequence}
+ const a=s.astra_run??{state:'idle'},job=current(s),lines=job.output??[],running=job.state==='running',isBusy=busy();
+ const check=!job.agent&&job.mode==='check',known=phases[job.phase??'idle']??[job.phase,''];
+ $('phase').textContent=check&&running?'Checking, no movement':check?`Check ${job.phase}`:known[0];$('phase').dataset.tone=known[1];
+ const why=lines.filter(x=>x.includes('STOP / REPLAN:')).at(-1)?.split('STOP / REPLAN:')[1].trim();
+ $('detail').textContent=why&&['waiting','stopped','failed'].includes(job.phase)?`Last stop: ${why}`:'';
+ $('connection').textContent=s.stale?'Camera data stale':`Camera ${(s.capture_age_s??s.age_s).toFixed(2)} s old`;$('connection').className=s.stale?'bad':'';
+ $('start').disabled=isBusy||submitting;$('start').textContent=submitting?'Starting…':'Start';$('prompt').disabled=a.state==='running';
+ $('run-live').disabled=$('run-check').disabled=$('run-policy').disabled=isBusy||submitting;
+ for(const el of $('goal-form').elements)el.disabled=isBusy;canvas.classList.toggle('armed',$('goal-tools').open&&!isBusy);
+ const stopping=performance.now()-stopSentAt<3000&&stopSentAt>0&&isBusy;$('stop').textContent=stopping?'Stopping…':'STOP';
+ const blocked={wait:'wait, then continue',backward:'back up and steer around',stop:'stop'}[a.on_obstacle];
+ $('decision').textContent=a.tool==='run_backward'?(a.until_front_clear?`Backward ${a.direction??''} until the front is clear`:`Backward ${a.direction??''}, ${a.count} strokes`):a.reason?`Forward ${a.direction??''}. If blocked: ${blocked??a.on_obstacle}`:a.phase==='interpreting'?'Waiting for the model…':'None yet';
+ $('reason').textContent=a.reason??'';
+ $('log-source').textContent=job.started_at?`${job.agent?'Agent run':check?'Check':'Manual run'}, ${new Date(job.started_at*1000).toLocaleTimeString()}`:'';renderLog(lines);
+ $('plan-status').textContent=names[s.plan.status]??s.plan.status;
+ const stream=s.camera_timing?.streams?.[view==='ground'?'pointcloud':view]?.source_age_ms;$('latency').textContent=`Camera ${stream??'?'} ms, map ${s.stats.processing_ms??'?'} ms, HTTP ${httpMs.toFixed(0)} ms`;
+ const f=s.stats.floor;$('floor').textContent=f?`Camera height ${f.height_m.toFixed(2)} m${s.config.ignore_below_camera?' (anything lower is ignored)':''}`:'No floor found';
+ const ir=s.ir;$('ir').textContent=ir?.dot_projector_command_ok&&ir?.floodlight_command_ok?'IR on':'IR not confirmed';$('seq').textContent=`Map ${s.stale?0:Math.min(fps,10).toFixed(1)} Hz`;
+ if(!settingsLoaded){for(const [k,v] of Object.entries(s.config)){const el=$('settings-form').elements.namedItem(k);if(el){if(el.type==='checkbox')el.checked=v;else el.value=v}}settingsLoaded=true}
+ if(s.sensor.error)say(s.sensor.error);draw()}
+function say(text){$('message').textContent=text;$('message').hidden=!text}
+async function send(path,body={}){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),s=await r.json();if(!r.ok)throw Error(s.error??'Request failed');render(s);return s}
+async function tool(path,body){say('');try{return await send(path,body)}catch(e){say(e.message)}}
+async function launch(path,body){if(submitting)return;submitting=true;$('error').textContent='';if(state)render(state);try{await send(path,body)}catch(e){$('error').textContent=e.message}finally{submitting=false;if(state)render(state)}}
+$('astra-form').addEventListener('submit',e=>{e.preventDefault();const mission=$('prompt').value.trim();if(mission)launch('/api/astra/start',{mission})});
+$('run-form').addEventListener('submit',e=>{e.preventDefault();if(confirm('The arm will move now and keep pushing until stopped. Unless you chose Stop for good, it restarts by itself after an obstacle clears.\n\nIs the lane clear, everyone away from the arm, and someone at the power cutoff?'))launch('/api/run',{live:true,on_obstacle:$('run-policy').value,confirmed:true})});
+$('run-check').onclick=()=>launch('/api/run',{live:false});
+$('stop').onclick=async()=>{if(stopSentAt&&performance.now()-stopSentAt<3000)return;stopSentAt=performance.now();$('error').textContent='';
+ try{await send(state?.astra_run?.state==='running'?'/api/astra/stop':'/api/run/stop')}catch(e){stopSentAt=0;$('error').textContent='STOP was not confirmed: '+e.message+'. Use the power cutoff.'}};
+const armed=()=>$('goal-tools').open&&!busy();
+canvas.addEventListener('pointermove',e=>{const p=eventPoint(e);$('hover').textContent=inMap(p)?`x ${p.x.toFixed(2)}  z ${p.z.toFixed(2)} m`:''});canvas.addEventListener('pointerleave',()=>{$('hover').textContent=''});
+canvas.addEventListener('click',e=>{const p=eventPoint(e);if(!armed()||!inMap(p))return;if(!e.shiftKey){$('gx').value=p.x;$('gz').value=p.z}tool(e.shiftKey?'/api/start':'/api/goal',p)});
+$('goal-form').addEventListener('submit',e=>{e.preventDefault();tool('/api/goal',{x:Number($('gx').value),z:Number($('gz').value)})});
+$('clear').onclick=()=>tool('/api/clear-goal');$('reset').onclick=()=>tool('/api/reset');
+$('settings-form').addEventListener('submit',async e=>{e.preventDefault();if(busy()){say('Settings cannot change during a run.');return}const body={};for(const el of e.target.elements)if(el.name)body[el.name]=el.type==='checkbox'?el.checked:el.name==='floor_mode'?el.value:Number(el.value);await tool('/api/config',body)});
+function pick(attr,button){document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.classList.toggle('active',b===button))}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;$('mask-legend').hidden=view!=='ground';pick('view',b);refreshCamera()});
+document.querySelectorAll('[data-range]').forEach(b=>{b.onclick=()=>{range=Number(b.dataset.range);pick('range',b);draw()};b.classList.toggle('active',Number(b.dataset.range)===range)});
+$('camera').onload=$('camera').onerror=()=>{cameraBusy=false};
+function refreshCamera(){if(!document.hidden&&!cameraBusy){cameraBusy=true;$('camera').src=`/camera/${view}.jpg?t=${Date.now()}`}}
+async function poll(){const started=performance.now(),c=new AbortController(),timer=setTimeout(()=>c.abort(),1500);try{const r=await fetch('/api/state',{signal:c.signal});if(!r.ok)throw Error();const s=await r.json();httpMs=performance.now()-started;render(s)}catch(e){$('connection').textContent='Disconnected';$('connection').className='bad';$('phase').textContent='Unknown';$('phase').dataset.tone='bad';if(state){state.stale=true;draw()}}finally{clearTimeout(timer);setTimeout(poll,100)}}
+setInterval(refreshCamera,100);refreshCamera();poll();
+</script>
+</body></html>

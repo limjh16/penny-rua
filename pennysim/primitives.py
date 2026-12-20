@@ -1,7 +1,3 @@
-"""The tools an agent gets: push(distance) and turn(angle). Built only from fingertip strokes.
-
-Arm mounted at the tail, facing backwards. Every stroke starts and ends with the board at rest.
-"""
 import json
 import math
 from dataclasses import replace
@@ -27,7 +23,7 @@ def kick_stroke(speed):
                 lean=(float(PUSH_LEAN(PUSH_START)), float(PUSH_LEAN(.315))))
 
 
-def pivot_stroke(half):          # half > 0 sweeps to the arm's left: the board turns clockwise
+def pivot_stroke(half):
     return dict(start=(PIVOT_X, -half), end=(PIVOT_X, half), press=.014, speed=.35, lean=(.07, .07))
 
 

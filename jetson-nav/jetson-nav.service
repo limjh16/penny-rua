@@ -1,0 +1,25 @@
+[Unit]
+Description=OAK live occupancy grid and browser path planner
+After=network-online.target oak-viewer.service
+Wants=network-online.target oak-viewer.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=bb
+WorkingDirectory=/home/bb/jetson-nav
+Environment=HOME=/home/bb
+Environment=UV_PYTHON_DOWNLOADS=never
+Environment=UV_PYTHON_PREFERENCE=only-system
+Environment=PYTHONUNBUFFERED=1
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=OMP_NUM_THREADS=1
+ExecStart=/home/bb/.local/bin/uv run --frozen --no-sync --python /usr/bin/python3 server.py --host 0.0.0.0 --port 8080
+Restart=always
+RestartSec=3
+SuccessExitStatus=143
+TimeoutStopSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,5 +1,3 @@
-"""Offline acceptance tests and optional rendering of the checked trace."""
-
 import json
 import sys
 
@@ -80,7 +78,6 @@ def main():
             assert name in str(exc)
         else:
             raise AssertionError(name)
-    # Clear endpoints with the camera between them.
     guard = Sweep(m)
     guard.check([-0.95, -1.4082, 1.6089, 0.4834, 2.5753, 0.3481])
     end = np.array([0.95, -1.4082, 1.6089, 0.4834, 2.5753, 0.3481])

@@ -1,4 +1,3 @@
-"""Stream skating motion to RUA as one live (interactive) job: RUA solves, limits and guards every target."""
 import asyncio, json, math, os, time
 from pathlib import Path
 
@@ -11,7 +10,6 @@ from pennysim.skate import ACC, VMAX
 
 
 class Stream:
-    """Joint targets on RUA's own speed and acceleration limits, sent as tool poses a little ahead of time."""
     DT = .02
 
     def __init__(self, job, q, lead=.10):

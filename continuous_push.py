@@ -1,4 +1,3 @@
-"""Continuous planted strokes, with settling only at raised endpoints."""
 import argparse
 from pathlib import Path
 from linked_push import *
@@ -52,7 +51,6 @@ async def execute_continuous(count, calibrate):
                 raise RuntimeError("Expected observed contact pose")
             observed = q.copy()
             observed[0] = nominal[0]
-            # Retain a quarter of the prior command error as a small preload.
             plant = observed + .25*(nominal-observed)
             CALIBRATION.write_text(json.dumps({
                 "observed_joints": observed.tolist(),
@@ -73,7 +71,6 @@ async def execute_continuous(count, calibrate):
             path.extend([(near_up, RETURN_SPEED,0.),(checked_plant,.6,None),
                          (far_plant,SPEED,None),(far_up,RETURN_SPEED,None)])
         check(model,q,state.gripper_opening,path)
-        # Test one stroke, then run only the remaining requested strokes.
         for batch in ([1,count-1] if count>1 else [1]):
             steps=make_steps(near_up,plant,far_up,batch)
             job=await arm.start_job(steps,purpose="Continuous contact sweep and lift")

@@ -1,8 +1,3 @@
-"""The skating primitive: wind up, plant the fingers, push, then glide with the arm hung out (carve) or tucked.
-
-Stroke is a small state machine fed with the joint reference and board speed at 50 Hz. The stand-alone sim and
-the live RUA stream run this same code.
-"""
 import itertools, json, math, os
 
 import numpy as np
@@ -13,15 +8,14 @@ from .skate import kick_poses
 FLOW = Board(length=.575, width=.145, arm_x=.085, wheelbase=.335, deck_top=.092, truck_stiffness=2., cone_height=.12, river=RiverRig())
 PUSH = dict(reach=.324, press=.016, lean=.40, hover=.052, p0=.84, lo=1.50, vpan=1.70)
 TUCK, OUT = np.array([-.82, 1.0, .18, 0.]), np.array([.7, -.9, .1, 0.])
-UNTIL = float(os.environ.get("UNTIL", .035))       # begin the next windup once the glide has slowed to this (m/s)
+UNTIL = float(os.environ.get("UNTIL", .035))
 TABLE = ROOT / f"results/river3_table_{UNTIL}.json"
 FAST = 2.0
-GAP = float(os.environ.get("GAP", .50))               # how far from a cone's centre to pass
-STRETCH = float(os.environ.get("STRETCH", 1.0))      # first guess of stroke length against the table; about .75 through RUA
+GAP = float(os.environ.get("GAP", .50))
+STRETCH = float(os.environ.get("STRETCH", 1.0))
 
 
 def ready(r):
-    """Unfold beside the deck before crossing the camera. Also used for recovery."""
     for goal in ([r.ref[0], *TUCK], [0., *TUCK]):
         for _ in range(140):
             r.tick(goal, 1.2)
@@ -34,7 +28,6 @@ def ready(r):
 
 
 class Stroke:
-    """side +1 kicks on the right, -1 on the left. carve -1 (left) .. +1 (right) is where the arm hangs while gliding."""
 
     def __init__(self, poses, side, carve, until=UNTIL, **kw):
         self.dn, self.up = poses; self.c = {**PUSH, **kw}
@@ -43,14 +36,12 @@ class Stroke:
     def glide_pose(self, ref):
         u = self.carve; arm = TUCK + (OUT - TUCK) * min(1, abs(u))
         pan = 1.57 * np.sign(u) if abs(u) > .1 else 0.
-        if ref[0] * pan < 0 and abs(ref[0]) > .3: arm = TUCK                   # cross over tucked in
+        if ref[0] * pan < 0 and abs(ref[0]) > .3: arm = TUCK
         return np.array([pan, *arm])
 
     def step(self, ref, v):
-        """Returns (joint goal, speed limits, finished)."""
         c, s, p = self.c, self.side, self.side * ref[0]; self.n += 1; lim = np.array([FAST, 2.2, 2.2, 2.2, 2.2])
         if self.phase == "center":
-            # Retract on the current side before crossing above the front camera.
             if not hasattr(self, "entry_pan"):
                 self.entry_pan = ref[0]
             g = np.array([self.entry_pan, *TUCK])
@@ -85,7 +76,6 @@ wrap = lambda a: math.remainder(a, 2 * math.pi)
 
 
 def auto_route(pose, goal, cones, sides=None, gap=GAP):
-    """Pick which side of each cone to pass, as a curve gentle enough to carve. sides: {cone index: "left"|"right"} to insist."""
     from .brain import smooth
     p = np.array(pose[:2]); g = np.array(goal); along = (g - p) / max(np.linalg.norm(g - p), 1e-6); left = np.array([-along[1], along[0]])
     ahead = sorted((float((np.array(c[:2]) - p) @ along), i) for i, c in enumerate(cones)); span = np.linalg.norm(g - p)
@@ -105,20 +95,18 @@ def auto_route(pose, goal, cones, sides=None, gap=GAP):
 
 
 class Planner:
-    """Chooses the next stroke by chaining measured strokes a few ahead along the route."""
 
     def __init__(self, route, cones=(), depth=3):
         from .brain import smooth
         self.cones, self.depth = cones, depth; self.follow(route)
-        T = json.loads(TABLE.read_text()); self.T = {q: [np.array(T[f"{q},{s},{u}"]) for s, u in OPTIONS] for q in (-1, 0, 1)}   # samples of (x, y, yaw), by where the arm was
-        self.bend = {1: 0., -1: 0.}; self.stretch = STRETCH        # learned on the way: extra yaw per kick side, distance scale
+        T = json.loads(TABLE.read_text()); self.T = {q: [np.array(T[f"{q},{s},{u}"]) for s, u in OPTIONS] for q in (-1, 0, 1)}
+        self.bend = {1: 0., -1: 0.}; self.stretch = STRETCH
 
     def follow(self, route):
         from .brain import smooth
         self.path, self.i = smooth(route), 0; self.arc = np.r_[0, np.cumsum(np.hypot(*np.diff(self.path, axis=0).T))]
 
     def clear(self, P, side, reach=.42, x0=-.15, x1=.41):
-        """The deck, and the arm's sweep on the side it is working or hanging, both miss every cone."""
         ok = np.ones(len(P), bool); c, s = np.cos(P[:, 2]), np.sin(P[:, 2])
         for a, b, r in self.cones:
             dx, dy = a - P[:, 0], b - P[:, 1]; u, w = c * dx + s * dy, -s * dx + c * dy
@@ -150,7 +138,6 @@ class Planner:
         return OPTIONS[int(F[0])], float(G[0])
 
     def learn(self, before, after, hung, side, u):
-        """Compare what the last stroke did with what the table said, and shift the table toward it."""
         h = int(np.sign(hung) * (abs(hung) > .6)); x, y, a = self.T[h][OPTIONS.index((side, u))][-1]
         self.bend[side] += .5 * float(np.clip(wrap(after[2] - before[2]) - a - self.bend[side], -.3, .3))
         self.stretch += .3 * float(np.clip(math.dist(after[:2], before[:2]) / max(x, .025) - self.stretch, -.4, .4))
@@ -158,19 +145,14 @@ class Planner:
     def track(self, pose): self.i += int(np.hypot(*(self.path[self.i:self.i + 50] - pose[:2]).T).argmin())
 
 
-FLOW_COURSES = {    # finish, cones, route (what an agent picks: a few points to skate through)
+FLOW_COURSES = {
     "flow": ((6.6, 0.0), ((1.9, 0., .05), (4.9, 0., .05)), ((.9, .17), (1.9, .34), (3.4, .0), (4.9, -.34), (6.6, -.1))),
-    # the course skated live through RUA, and a variant with a wider gap between cones 2 and 3
     "park": ((7.4, .3), ((2.3, .05, .05), (4.0, .55, .05), (4.3, -.45, .05), (5.9, .25, .05)), None),
     "park_wide": ((7.9, .0), ((2.3, .05, .05), (4.1, .80, .05), (4.3, -.62, .05), (6.2, .20, .05)), None),
 }
 
 
 class Skate:
-    """Skate to a goal on its own: choose the line, the strokes and the leans, and re-plan after every stroke.
-
-    Call step() at 50 Hz with the arm reference, board pose and speed. end is None until it is "finished" or "stuck".
-    """
 
     def __init__(self, kin, goal, cones, sides=None, depth=4):
         self.poses = kick_poses(kin, deck=FLOW.deck_top, **{k: PUSH[k] for k in ("reach", "press", "lean", "hover")})

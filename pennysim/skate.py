@@ -1,4 +1,3 @@
-"""Skating: side kicks that leave the board gliding, and carving by swinging the arm's weight out."""
 import math
 
 import mujoco
@@ -8,14 +7,13 @@ from .board import Board
 from .rig import Rig
 from .clearance import Sweep
 
-LOAD = np.array([245.0, 298.0, 328.0, 274.0, 265.0])    # reported load, percent per radian of lag
-ACC, VMAX = 5.0, 2.5                     # RUA's SO-101 limits, per joint
+LOAD = np.array([245.0, 298.0, 328.0, 274.0, 265.0])
+ACC, VMAX = 5.0, 2.5
 
 
 class Skater(Rig):
-    """Streams joint targets that respect RUA's speed and acceleration limits, at 50 Hz with servo delay."""
     DT, DELAY = .02, .04
-    MARGIN = .2                          # our profile's static_margin_radians; RUA ships 0.1
+    MARGIN = .2
 
     def __init__(self, b, kin=None, q0=None):
         self.trips = self.scrapes = 0; self.ref = np.zeros(5); self.refv = np.zeros(5); self.queue = []
@@ -29,7 +27,6 @@ class Skater(Rig):
         self.ref = self.q.copy(); self.trips = 0
 
     def lean_angle(self):
-        """Deck roll: positive leans the deck to its right."""
         w, i, j, k = self.d.qpos[3:7]; yaw = self.pose()[2]; up = np.array([2 * (i * k + w * j), 2 * (j * k - w * i)])
         return math.asin(np.clip(math.sin(yaw) * up[0] - math.cos(yaw) * up[1], -1, 1))
 
@@ -37,9 +34,6 @@ class Skater(Rig):
         yaw = self.pose()[2]; return float(self.d.qvel[0] * math.cos(yaw) + self.d.qvel[1] * math.sin(yaw))
 
     def tick(self, goal, vmax=VMAX, acc=ACC, dec=3.0):
-        """One 50 Hz step toward goal, each joint on its own speed and acceleration limits.
-
-        Braking is gentler than RUA's limit: the servo trails its command, and RUA trips if it trails too far."""
         goal = np.asarray(goal, float); err = goal - self.ref
         want = np.sign(err) * np.minimum(np.sqrt(2 * dec * np.abs(err)), vmax)
         want = np.where(np.abs(err) < 1e-3, 0, want)
@@ -60,7 +54,6 @@ class Skater(Rig):
                 self.guard.check(self.d.qpos[self.guard.joints])
             if self.on_frame: self.on_frame(self)
         lag = np.abs(ref - self.d.qpos[self.qa]); self.maxlag = max(getattr(self, "maxlag", 0), float(lag.max()))
-        # RUA's two rules (tracking lag, 80 % load) plus our own: the arm must not touch the deck.
         self.trips += bool((lag > self.MARGIN + .11 * np.abs(v)).any() or (lag * LOAD > 80).any())
         for c in self.d.contact[: self.d.ncon]:
             if self.surfaces.intersection(c.geom): self.scrapes += 1; break
@@ -69,15 +62,13 @@ class Skater(Rig):
     def at(self, goal, tol=.01): return bool(np.abs(np.asarray(goal) - self.ref).max() < tol)
 
 
-# The skating setup: arm in the middle of the board, base turned 23 degrees to the right, trucks loosened.
 MOUNT_YAW = .4
 SKATE = Board(arm_x=0.0, arm_yaw=-MOUNT_YAW, truck_stiffness=3.0, cone_height=.12)
 KICK = dict(reach=.324, press=.018, lean=.36, hover=.032, p0=-.05, td=.24, lo=1.19, p1=1.9, vpan=1.61)
-CARVE = [0.0, 0.7, -0.9, 0.1, 0.0]       # arm stretched out, clear of the cones
+CARVE = [0.0, 0.7, -0.9, 0.1, 0.0]
 
 
 def carve_pose(u):
-    """u = -1 hangs the arm out to the left, +1 to the right, 0 straight ahead (balanced)."""
     q = np.array(CARVE); q[0] = np.clip(u * math.pi / 2 - MOUNT_YAW, -1.9, 1.9)
     return q
 

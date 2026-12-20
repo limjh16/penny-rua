@@ -1,7 +1,5 @@
 #!/bin/sh
-# RUA server + physics + the two skating tools, in one go. Usage: ./serve_skate.sh park   (stop: touch /tmp/penny-srv/stop)
 cd "$(dirname "$0")" || exit 1
-# Check before launching a server or opening a client connection.
 if ! ../rua/.venv/bin/python -c 'from pennysim.flow import FLOW; raise SystemExit(FLOW.river is not None)'; then
   echo "Photo rig uses the offline trial lab. Run ./dev ./penny-rua/lab from the project root." >&2
   exit 1

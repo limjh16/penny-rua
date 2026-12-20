@@ -1,4 +1,3 @@
-"""How tightly can the board carve when the arm just hangs its weight out to one side?"""
 import sys
 from dataclasses import replace
 from multiprocessing import Pool
@@ -8,7 +7,7 @@ def run(j):
     from pennysim.rig import Kinematics
     global K; K=K or Kinematics(); ks,wm,side=j
     r=Skater(Board(arm_x=0.0,arm_yaw=0.,truck_stiffness=ks,wrist_mass=wm),K)
-    out=[math.copysign(math.pi/2,side),1.0,-.9,0.1,0.]       # stretched out level
+    out=[math.copysign(math.pi/2,side),1.0,-.9,0.1,0.]
     for _ in range(120): r.tick(out)
     reach=r.d.site_xpos[r.tip]-r.d.qpos[:3]
     y=r.pose()[2]; r.d.qvel[0]+=.5*math.cos(y); r.d.qvel[1]+=.5*math.sin(y)

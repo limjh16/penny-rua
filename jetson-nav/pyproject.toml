@@ -1,0 +1,15 @@
+[project]
+name = "jetson-obstacle-planner"
+version = "0.1.0"
+description = "Live OAK-D occupancy grid and browser point-goal planning"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "depthai==3.13.0",
+    "numpy==1.26.4",
+    "opencv-python-headless==4.10.0.84",
+]
+
+[tool.uv]
+package = false
+python-downloads = "never"
+python-preference = "only-system"

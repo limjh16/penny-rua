@@ -1,4 +1,3 @@
-"""Drive the board through cones: look (noisy overhead pose), pick one primitive, repeat."""
 import heapq
 import math
 
@@ -8,14 +7,13 @@ import numpy as np
 from .primitives import Primitives
 
 wrap = lambda a: math.remainder(a, 2 * math.pi)
-COURSES = {   # goal (x, y); cones (x, y, radius). Start is the origin, facing +X.
+COURSES = {
     "slalom": ((2.6, 0.0), ((.85, .0, .05), (1.75, .05, .05), (1.3, -.75, .05), (1.3, .75, .05))),
     "gauntlet": ((2.7, .35), ((.75, .12, .05), (1.25, -.45, .05), (1.45, .42, .05), (2.0, .0, .05), (2.2, .75, .05), (.8, -.75, .05))),
 }
 
 
 def plan(start, goal, cones, clearance=.40, cell=.05, box=(-.5, 3.4, -1.3, 1.3)):
-    """A* on a grid; cost rises near cones. Returns a shortened list of points."""
     x0, x1, y0, y1 = box; nx, ny = int((x1 - x0) / cell), int((y1 - y0) / cell)
     X, Y = np.meshgrid(x0 + cell * np.arange(nx), y0 + cell * np.arange(ny), indexing="ij")
     gap = np.min([np.hypot(X - a, Y - b) - r for a, b, r in cones], 0) if cones else np.full_like(X, 9.)
@@ -44,7 +42,6 @@ HALF_L, HALF_W = .28, .076
 
 
 def field(goal, cones, cell=.05, box=(-.6, 3.4, -1.4, 1.4), clearance=.34):
-    """Distance-to-goal from everywhere, with extra cost close to cones (Dijkstra)."""
     x0, x1, y0, y1 = box; nx, ny = round((x1 - x0) / cell) + 1, round((y1 - y0) / cell) + 1
     X, Y = np.meshgrid(x0 + cell * np.arange(nx), y0 + cell * np.arange(ny), indexing="ij")
     gap = np.min([np.hypot(X - a, Y - b) - r for a, b, r in cones], 0) if cones else np.full_like(X, 9.)
@@ -71,7 +68,6 @@ def look_up(f, x, y):
 
 
 def clear(P, cones, margin=.035):
-    """True where the board's outline (its nose and the arm's sweep included) misses every cone."""
     ok = np.ones(len(P), bool); c, s = np.cos(P[:, 2]), np.sin(P[:, 2])
     for a, b, r in cones:
         dx, dy = a - P[:, 0], b - P[:, 1]; u, v = c * dx + s * dy, -s * dx + c * dy
@@ -80,7 +76,6 @@ def clear(P, cones, margin=.035):
 
 
 def choose(pose, goal, cones, tools, f, reach=.10, depth=6, width=80):
-    """Plan a few tool calls ahead on the board's outline and return the first one."""
     acts = [("turn", math.radians(a)) for a in (-30, -20, -10, 10, 20, 30)] + [("nudge", .07), ("nudge", tools.MAX_NUDGE)]
     if tools.MAX_KICK > tools.MAX_NUDGE + .02: acts.append(("kick", tools.MAX_KICK))
     moves = []
@@ -94,7 +89,7 @@ def choose(pose, goal, cones, tools, f, reach=.10, depth=6, width=80):
         for u in (.5, 1.):
             N = np.c_[P[:, 0] + u * (c * M[A, 0] - s * M[A, 1]), P[:, 1] + u * (s * M[A, 0] + c * M[A, 1]), P[:, 2] + u * M[A, 2]]
             ok &= clear(N, cones)
-        kick = np.array([a[0] == "kick" for a in acts])[A]               # a kick may coast further: keep the road clear
+        kick = np.array([a[0] == "kick" for a in acts])[A]
         ok &= ~kick | clear(np.c_[N[:, 0] + .10 * c, N[:, 1] + .10 * s, N[:, 2]], cones)
         N, F, G = N[ok], F[ok], G[ok]
         if not len(N): break

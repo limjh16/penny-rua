@@ -1,0 +1,51 @@
+diff --git a/stream_push.py b/stream_push.py
+index 434e354..0190bc3 100644
+--- a/stream_push.py
++++ b/stream_push.py
+@@ -131,7 +131,7 @@ class StrokeStream:
+         self.q=samples[-1].copy()
+ 
+ 
+-async def stream_strokes(count, resume_start=None):
++async def stream_strokes(count, resume_start=None, guard_job=None):
+     near_up, nominal, far_up = poses()
+     calibration = json.loads(CALIBRATION.read_text())
+     plant = np.array(calibration["plant_joints"])
+@@ -196,19 +196,24 @@ async def stream_strokes(count, resume_start=None):
+         push_duration = max(.2,1.875*span/SPEED,np.sqrt(5.78*span/5.),(60*span/80.)**(1/3))
+         print('Ground push seconds',round(push_duration,2),'upward exit seconds',round(exit_duration,2),flush=True)
+         async with arm.interactive_job(max_joint_speed=SPEED) as job:
+-            streamer = StrokeStream(job,arm,model,q)
+-            for i,(goal,speed,_) in enumerate(path):
+-                if goal is far_plant:
+-                    await streamer.move(push_end,SPEED)
+-                    await streamer.bowl(exit_samples,exit_duration)
+-                elif goal is not far_up:
+-                    await streamer.move(goal,speed,vertical=(goal is plant))
+-                if i >= len(path)-4*count and (i-(len(path)-4*count))%4 == 3:
+-                    state = await arm.state()
+-                    if state.mode not in (ArmMode.holding,ArmMode.moving):
+-                        raise RuntimeError("Stroke ended with lost control")
+-                    print("Stroke lifted", (i-(len(path)-4*count))//4+1, flush=True)
+-            await job.hold()
++            async def produce():
++                streamer = StrokeStream(job,arm,model,q)
++                for i,(goal,speed,_) in enumerate(path):
++                    if goal is far_plant:
++                        await streamer.move(push_end,SPEED)
++                        await streamer.bowl(exit_samples,exit_duration)
++                    elif goal is not far_up:
++                        await streamer.move(goal,speed,vertical=(goal is plant))
++                    if i >= len(path)-4*count and (i-(len(path)-4*count))%4 == 3:
++                        state = await arm.state()
++                        if state.mode not in (ArmMode.holding,ArmMode.moving):
++                            raise RuntimeError("Stroke ended with lost control")
++                        print("Stroke lifted", (i-(len(path)-4*count))//4+1, flush=True)
++                await job.hold()
++            if guard_job is None:
++                await produce()
++            else:
++                await guard_job(job, produce)
+         result = await job.wait()
+         print(result.phase,flush=True)
+         for _ in range(40):

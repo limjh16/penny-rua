@@ -1,4 +1,3 @@
-"""Skater's push: sweep the arm round the side with the base joint, touch down already moving."""
 import sys
 from multiprocessing import Pool
 from dataclasses import replace
@@ -20,7 +19,6 @@ def wheels_down(r):
         if r.floor in c.geom: on|=r.wheels&set(map(int,c.geom))
     return len(on)
 def kick(r,down,up,side,td,lo,p1,vpan=2.5,stat=None):
-    """side +1: sweep on the right. Fingers are told down at pan td and up at pan lo."""
     n=0
     while abs(side*p1-r.ref[0])>.03 and n<150:
         p=side*r.ref[0]; g=(down if td<p<lo else up).copy(); g[0]=side*p1; r.tick(g,vmax=np.array([vpan,2.5,2.5,2.5,2.5])); n+=1

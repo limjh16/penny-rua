@@ -1,4 +1,3 @@
-"""Kick on either side from a tucked start, arm base square in the middle of the board."""
 from experiments.sidekick import floor_force, wheels_down, roll
 from multiprocessing import Pool
 from dataclasses import replace
